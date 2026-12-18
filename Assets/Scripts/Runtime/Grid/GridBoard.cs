@@ -28,6 +28,8 @@ public class GridBoard : MonoBehaviour
 
     public IReadOnlyList<Vector2Int> Path => _path;
 
+    public GridPathfinder Pathfinder => _pathfinder;
+
     // Raised after every recalculation so enemies can switch to the new route.
     public event Action PathChanged;
 
