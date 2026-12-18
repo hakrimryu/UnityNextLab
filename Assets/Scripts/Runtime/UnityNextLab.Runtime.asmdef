@@ -1,0 +1,6 @@
+{
+  "name": "UnityNextLab.Runtime",
+  "rootNamespace": "UnityNextLab",
+  "references": [],
+  "autoReferenced": true
+}
