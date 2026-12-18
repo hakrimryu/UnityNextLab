@@ -1,6 +1,17 @@
 {
-  "name": "UnityNextLab.Runtime",
-  "rootNamespace": "UnityNextLab",
-  "references": [],
-  "autoReferenced": true
+    "name": "UnityNextLab.Runtime",
+    "rootNamespace": "UnityNextLab",
+    "references": [
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
