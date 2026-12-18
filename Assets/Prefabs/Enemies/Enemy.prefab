@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7697188140824884302}
   - component: {fileID: 6443179410401926214}
   - component: {fileID: 2888132818991132983}
+  - component: {fileID: 2397673206235638711}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -104,3 +105,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityNextLab.Runtime::UnityNextLab.Enemies.Enemy
   _speed: 2.5
+--- !u!114 &2397673206235638711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5377501375083353588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a50922235ff071f48abf55098a95dd0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityNextLab.Runtime::UnityNextLab.Enemies.EnemyHealth
+  _maxHealth: 100
+  _renderer: {fileID: 6443179410401926214}

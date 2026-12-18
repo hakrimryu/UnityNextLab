@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityNextLab.Core;
 using UnityNextLab.Grid;
 
@@ -29,12 +30,25 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
+        // Debug input: press X to deal 25 damage to all enemies.
+        if (Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
+        {
+            HitAllEnemies(25);
+        }
+
         _timer += Time.deltaTime;
         if (_timer >= _interval)
         {
             _timer = 0f;
             Spawn();
         }
+    }
+
+    // Debug helper: applies damage to every active EnemyHealth in the scene.
+    private static void HitAllEnemies(int damage)
+    {
+        foreach (var e in FindObjectsByType<EnemyHealth>())
+            e.TakeDamage(damage);
     }
 
     private void Spawn()
