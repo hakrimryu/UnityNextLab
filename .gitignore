@@ -1,0 +1,61 @@
+# ===== Unity =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset Store tools
+/[Aa]ssets/AssetStoreTools*
+
+# ===== Unity 7 MSBuild (SDK-style) =====
+# Generated files (regenerated from asmdef)
+*.gen.csproj
+*.gen.props
+# Solution generated/updated by Unity
+*.slnx
+*.sln
+# Contains an absolute local editor path (Unity Source)
+/NuGet.config
+# Tracked: Main.EntryPoint.csproj, global.json, hand-written *.csproj, *.Build.props
+
+# ===== IDE =====
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.tmp
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crash reports
+sysinfo.txt
+
+# ===== Builds =====
+*.apk
+*.aab
+*.unitypackage
+*.app
+.gradle/
+
+# Addressables / Burst
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+/[Aa]ssets/[Bb]urst[Dd]ebug[Ii]nformation[Dd]o[Nn]ot[Ss]hip*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+Desktop.ini
