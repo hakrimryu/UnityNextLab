@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -26,6 +27,9 @@ public class GridBoard : MonoBehaviour
     private readonly List<Vector2Int> _path = new();
 
     public IReadOnlyList<Vector2Int> Path => _path;
+
+    // Raised after every recalculation so enemies can switch to the new route.
+    public event Action PathChanged;
 
     private void Start()
     {
@@ -56,6 +60,9 @@ public class GridBoard : MonoBehaviour
         Recalculate();
     }
 
+    // Try to find a path from an arbitrary cell to the goal.
+    public bool TryFindPathFrom(Vector2Int start, List<Vector2Int> result) => _pathfinder.FindPath(start, GoalCell, result);
+
     private void Recalculate()
     {
         bool found = _pathfinder.FindPath(StartCell, GoalCell, _path);
@@ -80,5 +87,7 @@ public class GridBoard : MonoBehaviour
         }
 
         _pathLabel.text = found ? $"Path: {_path.Count - 1} steps" : "No path";
+
+        PathChanged?.Invoke();
     }
 }
