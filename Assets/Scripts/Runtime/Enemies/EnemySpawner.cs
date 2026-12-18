@@ -11,6 +11,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GridBoard _board;
     [SerializeField] private BaseController _base;
     [SerializeField] private TMP_Text _tallyLabel;
+    [SerializeField] private TMP_Text _statsLabel;
     [SerializeField] private float _interval = 3f;
     [SerializeField] private int _damage = 10;
 
@@ -20,6 +21,10 @@ public class EnemySpawner : MonoBehaviour
     private void Start()
     {
         _tallyLabel.text = "Leaked damage: 0";
+
+        PlainStats.PlayCount++;
+        CleanStats.PlayCount++;
+        RefreshStats();
     }
 
     private void Update()
@@ -43,11 +48,24 @@ public class EnemySpawner : MonoBehaviour
 
         var enemy = Instantiate(_enemyPrefab);
         enemy.Initialize(_board, cells, _base, _damage, OnEnemyArrived);
+
+        PlainStats.Spawned++;
+        CleanStats.Spawned++;
+        RefreshStats();
     }
 
     private void OnEnemyArrived(int damage)
     {
         _tally += damage;
         _tallyLabel.text = $"Leaked damage: {_tally.Total}";
+    }
+
+    private void RefreshStats()
+    {
+        if (!_statsLabel) return;
+        _statsLabel.text =
+            $"Plain static   plays: {PlainStats.PlayCount}  spawned: {PlainStats.Spawned}\n" +
+            $"AutoStaticsCleanup  plays: {CleanStats.PlayCount}  spawned: {CleanStats.Spawned}\n" +
+            $"(plain keeps growing across Play restarts)";
     }
 }
