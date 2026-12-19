@@ -6,7 +6,7 @@
 
 ![Unity 7000.0.0b2](https://img.shields.io/badge/Unity-7000.0.0b2-black?logo=unity) ![C# 14](https://img.shields.io/badge/C%23-14-239120) ![.NET 10 CoreCLR](https://img.shields.io/badge/.NET-10%20CoreCLR-512BD4) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-作成日 2026-12-19。すべての動画と画像は 2026-12-19 に Unity 7000.0.0b2 のエディター Play モード、1920x1080 で撮影しました。
+2026-12-19 作成。動画と画像はすべて同じ日に、Unity 7000.0.0b2 のエディター（Play モード、1920x1080）で撮影しました。
 
 ![HUD overview](docs/media/hud_overview.png)
 
@@ -31,11 +31,11 @@
 
 Unity 6 と C# 9 は知っている前提なので、各セクションは *違い* だけを扱います。
 
-プロジェクトは 3D URP の「グリッドディフェンス」ミニゲーム（敵が A* 経路を通って拠点に向かい、タレットが撃ちます）と、2D Renderer の「報酬」シーン一つ（コインと宝石）です。以下の機能は単独のサンプルではなく、ゲームの中で実際に使っています。
+プロジェクトは 3D URP の「グリッドディフェンス」ミニゲーム（敵が A* の経路で拠点に迫り、タレットが撃ちます）と、2D Renderer の「報酬」シーン一つ（コインと宝石）です。以下の機能は単独のサンプルではなく、ゲームの中で実際に使っています。
 
 ## Unity 7 での変更点
 
-Unity 7 はベータ版（このプロジェクトは **7000.0.0b2** が対象）なので、詳細は変わる可能性があります。このプロジェクトが扱う変更を領域別にまとめます:
+Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）なので、細部は変わるかもしれません。このプロジェクトが扱う変更を領域別にまとめます:
 
 | 領域 | 変更点 | 出典 |
 |---|---|---|
@@ -49,7 +49,7 @@ Unity 7 はベータ版（このプロジェクトは **7000.0.0b2** が対象�
 
 ## このプロジェクトが比較するもの
 
-各行は、変更点一つと、それをゲーム内で確認できる場所を結び付けます。「比較対象」は常に Unity 6 と C# 9 です。
+各行は、変更点と、それをゲームで確かめられる場所を対応させています。比較の相手は常に Unity 6 と C# 9 です。
 
 | ゲームの部分 | 場所 | 示す変更 |
 |---|---|---|
@@ -66,7 +66,7 @@ Unity 7 はベータ版（このプロジェクトは **7000.0.0b2** が対象�
 
 ## 機能一覧
 
-各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画は約 4.5 FPS の画面キャプチャなので、動画内の FPS 表示はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。
+各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画は約 4.5 FPS で画面を録ったものなので、中に映る FPS の数字はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。
 
 | # | 機能 | コード | ドキュメント | メディア |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Unity 7 はベータ版（このプロジェクトは **7000.0.0b2** が対象�
 
 ## 機能の詳細
 
-「Before」のコードは、Unity 6 と C# 9 で同じことをどう書くかを比較用に手書きしたものです。このリポジトリのために Unity 6 でコンパイルして確認したものではありません。
+「Before」のコードは、Unity 6 と C# 9 で同じことをどう書くかを、比較のために手で書いたものです。Unity 6 ではコンパイルしていません。
 
 ### 言語: C# 14 以降
 
@@ -278,7 +278,7 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 コード: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · メディア: [Save 動画](docs/media/v18_save.mp4)の Save タブの行「Plain static / AutoStaticsCleanup」 · ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-コードリロードは複数の `AssemblyLoadContext` を使い、変更されたコードだけを再読み込みします。ドメインリロードを省くと、Play セッション間で static フィールドがリセットされませんが、これは Unity 6 の Fast Enter Play Mode でも同じでした。Unity 7 b2 には、それをリセットする `[AutoStaticsCleanup]`（クラスは `partial` である必要があります）があります。この属性のドキュメントページは見つけられませんでした。b2 でコンパイルでき、動作するので使っています。
+コードリロードは複数の `AssemblyLoadContext` を使い、変更されたコードだけを再読み込みします。ドメインリロードを省くと、Play セッション間で static フィールドがリセットされませんが、これは Unity 6 の Fast Enter Play Mode でも同じでした。Unity 7 b2 には、それをリセットする `[AutoStaticsCleanup]`（クラスは `partial` である必要があります）があります。この属性のドキュメントは見つかりませんでした。b2 ではコンパイルでき、動くのでそのまま使っています。
 
 ```csharp
 // Before (Unity 6): 手動でリセット。例えば [RuntimeInitializeOnLoadMethod]
@@ -372,7 +372,7 @@ https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
 コード: [QualityAdapter.cs](Assets/Scripts/Runtime/Quality/QualityAdapter.cs) · ドキュメント: [Adaptive Performance](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/runtime-performance-scaling/adaptive-performance/introduction.md), [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-ここでは Adaptive Performance が別パッケージではなくエンジンモジュール（`com.unity.modules.adaptiveperformance`）として入っています。b2 は CPU と GPU の使用率をシミュレートする Device Simulator の設定を追加し、それをシミュレーターのサブシステムに公開します。このデモは、ボタンでシミュレートした熱状態を動かし、それに応じて URP のレンダースケールを下げます。
+ここでは Adaptive Performance が別パッケージではなくエンジンモジュール（`com.unity.modules.adaptiveperformance`）として入っています。b2 では CPU と GPU の使用率を模擬する Device Simulator の設定が加わり、シミュレーターのサブシステムから読めます。このデモはボタンで仮想の熱状態を動かし、それに合わせて URP のレンダースケールを下げます。
 
 ### レンダリングと UI
 
@@ -408,7 +408,7 @@ lamp.lightUnit = LightUnit.Lumen;
 lamp.intensity = 3000f;
 ```
 
-Lit シェーダーが Lambertian 1/PI 正規化を適用するようになり、点光源が PI 倍明るく描画されることはなくなりました。古いコンテンツ向けに、Render Pipeline Converters に「Off-by-Pi」ツールがあります。URP アセットにはカスケードのブレンド境界も加わります。ブレンドのオンとオフの差はわずかです。[比較画像](docs/media/cascade_blend_diff.png)を参照してください。
+Lit シェーダーが Lambertian 1/PI 正規化を適用するようになり、点光源が PI 倍明るく描画されることはなくなりました。古いコンテンツ向けに、Render Pipeline Converters に「Off-by-Pi」ツールがあります。URP アセットにはカスケードのブレンド境界も加わります。ブレンドのオンとオフの差は小さいので、[比較画像](docs/media/cascade_blend_diff.png)で確認してください。
 
 #### V1: URP のみ
 
@@ -430,20 +430,20 @@ Built-in Render Pipeline のレンダリングパスは無効化され（b2 の�
 
 #### V5: 機能ではなくヒント
 
-AI コーディングアシスタントを使うなら、ルールファイルに C# 14 の使用を許可すると書いておいてください。そうしないと C# 9 で書き続けます。
+AI コーディングアシスタントを使うなら、ルールファイルに C# 14 を使ってよいと書いておきましょう。書かないと C# 9 のままです。
 
 ## ベンチマーク
 
-すべての数値は、Windows PC 1 台の Unity エディター上（プレイヤービルドではありません）で、1920x1080 で測定したものです。エディターの基準値は約 ±10% 揺れるので、それより大きい差だけが意味を持ちます。ご自身の環境で再測定してください。
+すべての数値は、Windows PC 1 台の Unity エディター上（プレイヤービルドではありません）で、1920x1080 で測定したものです。エディターの基準値は約 ±10% 揺れるので、それより大きい差だけが意味を持ちます。お手元の PC でも測り直してみてください。
 
-**スウォーム** — Performance タブで、まず `Uncapped` を押し、続けてモードとエージェント数を選びます。プロジェクトの既定は 60 FPS 制限で、Game ビューにも独自の VSync 切り替えがありますが、`Uncapped` がそのすべてをオフにします。FPS は各モードで 6 秒後に読みました。
+**スウォーム**: Performance タブで、まず `Uncapped` を押し、続けてモードとエージェント数を選びます。プロジェクトの既定は 60 FPS 制限で、Game ビューにも独自の VSync 切り替えがありますが、`Uncapped` がそのすべてをオフにします。FPS は各モードで 6 秒後に読みました。
 
 | エージェント数 | Off（基準） | GameObjects | Instanced | ECS + Burst |
 |---|---|---|---|---|
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | 約 149 |
 
-20,000 体でのフレーム時間は、GameObjects が約 32 ms、Instanced が約 8.7 ms、ECS + Burst が約 6.7 ms で、空のシーンは約 6.5 ms です。向上の大部分は GPU インスタンシングによるものです。Burst とジョブは、20,000 体ではその上に約 1.3 倍を加え、5,000 体では誤差の範囲内です。よく言われる「ECS は X 倍速い」よりずっと小さい値です。このデモの以前のバージョンは、三つの違いを一つの数字に混ぜていました。
+20,000 体でのフレーム時間は、GameObjects が約 32 ms、Instanced が約 8.7 ms、ECS + Burst が約 6.7 ms で、空のシーンは約 6.5 ms です。差の大半は GPU インスタンシングから来ています。Burst とジョブは 20,000 体でさらに約 1.3 倍を上乗せし、5,000 体では誤差の範囲です。よく言われる「ECS は X 倍速い」よりずっと小さい値です。このデモの以前のバージョンは、三つの違いを一つの数字に混ぜていました。
 
 **A\* ×1000**: 1,000 回あたり約 7.5〜8.8 ms、gen0 GC は 0 回、割り当ては 0 バイト。
 

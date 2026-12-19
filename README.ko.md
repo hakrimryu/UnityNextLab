@@ -6,7 +6,7 @@
 
 ![Unity 7000.0.0b2](https://img.shields.io/badge/Unity-7000.0.0b2-black?logo=unity) ![C# 14](https://img.shields.io/badge/C%23-14-239120) ![.NET 10 CoreCLR](https://img.shields.io/badge/.NET-10%20CoreCLR-512BD4) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-작성일 2026-12-19. 모든 영상과 이미지는 2026-12-19에 Unity 7000.0.0b2 에디터 Play 모드, 1920x1080에서 촬영했습니다.
+2026-12-19 작성. 영상과 이미지는 모두 같은 날 Unity 7000.0.0b2 에디터의 Play 모드(1920x1080)에서 찍었습니다.
 
 ![HUD 개요](docs/media/hud_overview.png)
 
@@ -31,11 +31,11 @@
 
 Unity 6와 C# 9는 이미 안다고 보고, 각 절은 *달라진 점*만 다룹니다.
 
-프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로를 따라 기지로 오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)로 이루어져 있습니다. 아래 기능은 따로 만든 예제 조각이 아니라 게임 안에서 실제로 쓰입니다.
+프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로로 기지에 다가오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)입니다. 아래 기능은 따로 만든 예제 조각이 아니라 게임 안에서 실제로 쓰입니다.
 
 ## Unity 7에서 달라지는 것
 
-Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내용은 바뀔 수 있습니다. 이 프로젝트가 다루는 변경점을 영역별로 묶었습니다:
+Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 내용이 바뀔 수 있습니다. 이 프로젝트가 다루는 변경점을 영역별로 묶었습니다:
 
 | 영역 | 변경점 | 출처 |
 |---|---|---|
@@ -49,7 +49,7 @@ Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내
 
 ## 이 프로젝트가 비교하는 것
 
-각 행은 변경점 하나와 그것을 볼 수 있는 게임 속 위치를 연결합니다. "비교 대상"은 항상 Unity 6와 C# 9입니다.
+각 행은 변경점 하나와 그것을 확인할 수 있는 게임 속 위치를 짝지었습니다. 비교 대상은 항상 Unity 6와 C# 9입니다.
 
 | 게임 부분 | 위치 | 보여 주는 변경점 |
 |---|---|---|
@@ -66,7 +66,7 @@ Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내
 
 ## 기능 목록
 
-영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 약 4.5 FPS의 화면 캡처이므로 영상 안의 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고).
+영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 약 4.5 FPS로 화면을 캡처한 것이라 안에 보이는 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고).
 
 | # | 기능 | 코드 | 문서 | 미디어 |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내
 
 ## 기능 상세
 
-"Before" 코드는 Unity 6와 C# 9에서 같은 일을 하는 방식을 비교용으로 직접 쓴 것이며, 이 저장소를 위해 Unity 6에서 컴파일해 보지는 않았습니다.
+"Before" 코드는 Unity 6와 C# 9에서 같은 일을 하는 방식을 비교하려고 직접 쓴 것입니다. Unity 6에서 컴파일해 보지는 않았습니다.
 
 ### 언어: C# 14 이후
 
@@ -278,7 +278,7 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 코드: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · 미디어: [Save 영상](docs/media/v18_save.mp4)의 "Plain static / AutoStaticsCleanup" 줄 · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-코드 리로드는 여러 `AssemblyLoadContext`를 사용해 바뀐 코드만 다시 로드합니다. 도메인 리로드를 건너뛰면 Play 세션 사이에 정적 필드가 초기화되지 않는데, 이는 Unity 6의 빠른 Play 모드 진입에서도 이미 같았습니다. Unity 7 b2에는 이를 초기화하는 `[AutoStaticsCleanup]`(클래스가 `partial`이어야 함)이 있습니다. 이 특성의 문서 페이지는 찾지 못했고, b2에서 컴파일되고 동작하기 때문에 사용했습니다.
+코드 리로드는 `AssemblyLoadContext`를 여러 개 두고 바뀐 코드만 다시 불러옵니다. 도메인 리로드를 건너뛰면 Play 세션 사이에 정적 필드가 초기화되지 않는데, Unity 6의 빠른 Play 모드 진입에서도 마찬가지였습니다. Unity 7 b2에는 이를 초기화하는 `[AutoStaticsCleanup]`(클래스가 `partial`이어야 함)이 있습니다. 이 특성의 문서 페이지는 찾지 못했습니다. b2에서 컴파일되고 동작해서 그대로 썼습니다.
 
 ```csharp
 // Before (Unity 6): 직접 초기화, 예를 들어 [RuntimeInitializeOnLoadMethod]
@@ -372,7 +372,7 @@ https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
 코드: [QualityAdapter.cs](Assets/Scripts/Runtime/Quality/QualityAdapter.cs) · 문서: [Adaptive Performance](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/runtime-performance-scaling/adaptive-performance/introduction.md), [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-여기서 Adaptive Performance는 별도 패키지가 아니라 엔진 모듈(`com.unity.modules.adaptiveperformance`)로 들어 있습니다. b2는 CPU와 GPU 사용률을 시뮬레이션하는 Device Simulator 설정을 추가하고 이를 시뮬레이터 서브시스템에 노출합니다. 이 데모는 버튼으로 시뮬레이션 열 상태를 바꾸고, 그에 따라 URP 렌더 스케일을 낮춥니다.
+여기서 Adaptive Performance는 별도 패키지가 아니라 엔진 모듈(`com.unity.modules.adaptiveperformance`)로 들어 있습니다. b2에서는 CPU와 GPU 사용률을 흉내 내는 Device Simulator 설정이 추가되어 시뮬레이터 서브시스템에서 읽을 수 있습니다. 이 데모는 버튼으로 가상의 열 상태를 바꾸고, 그에 맞춰 URP 렌더 스케일을 낮춥니다.
 
 ### 렌더링과 UI
 
@@ -408,7 +408,7 @@ lamp.lightUnit = LightUnit.Lumen;
 lamp.intensity = 3000f;
 ```
 
-Lit 셰이더가 Lambertian 1/PI 정규화를 적용해, 점 광원이 더 이상 PI배 밝게 그려지지 않습니다. 기존 콘텐츠를 위해 Render Pipeline Converters에 "Off-by-Pi" 도구가 있습니다. URP 에셋에는 캐스케이드 블렌드 경계도 추가됩니다. 블렌드 켬과 끔의 차이는 미묘합니다. [비교 이미지](docs/media/cascade_blend_diff.png)를 보세요.
+Lit 셰이더가 Lambertian 1/PI 정규화를 적용해, 점 광원이 더 이상 PI배 밝게 그려지지 않습니다. 기존 콘텐츠를 위해 Render Pipeline Converters에 "Off-by-Pi" 도구가 있습니다. URP 에셋에는 캐스케이드 블렌드 경계도 추가됩니다. 블렌드를 켜고 끈 차이는 미묘하니 [비교 이미지](docs/media/cascade_blend_diff.png)로 확인하세요.
 
 #### V1: URP만 사용
 
@@ -430,20 +430,20 @@ Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 
 
 #### V5: 기능이 아니라 팁
 
-AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14 사용이 가능하다고 적어 두세요. 그렇지 않으면 계속 C# 9로 코드를 씁니다.
+AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14를 써도 된다고 적어 두세요. 안 그러면 계속 C# 9로 짭니다.
 
 ## 벤치마크
 
-모든 수치는 Windows PC 한 대에서, 플레이어 빌드가 아니라 Unity 에디터에서, 1920x1080으로 측정했습니다. 에디터의 기준선이 약 ±10% 흔들리므로 그보다 큰 차이만 의미가 있습니다. 직접 하드웨어에서 다시 측정해 보세요.
+모든 수치는 Windows PC 한 대에서, 플레이어 빌드가 아니라 Unity 에디터에서, 1920x1080으로 측정했습니다. 에디터의 기준선이 약 ±10% 흔들리므로 그보다 큰 차이만 의미가 있습니다. 본인 PC에서 다시 재 보세요.
 
-**스웜** — Performance 탭에서 먼저 `Uncapped`를 누른 뒤 모드와 에이전트 수를 고르세요. 프로젝트 기본값은 60 FPS 제한이고 Game 뷰에도 별도의 VSync 토글이 있는데, `Uncapped`가 이들을 모두 끕니다. 모드마다 6초 뒤의 FPS를 읽었습니다.
+**스웜**: Performance 탭에서 먼저 `Uncapped`를 누른 뒤 모드와 에이전트 수를 고르세요. 프로젝트 기본값은 60 FPS 제한이고 Game 뷰에도 별도의 VSync 토글이 있는데, `Uncapped`가 이들을 모두 끕니다. 모드마다 6초 뒤의 FPS를 읽었습니다.
 
 | 에이전트 | Off(기준선) | GameObjects | Instanced | ECS + Burst |
 |---|---|---|---|---|
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | 약 149 |
 
-20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 이득의 대부분은 GPU 인스턴싱에서 옵니다. Burst와 잡은 20,000개에서 그 위에 약 1.3배를 더하고, 5,000개에서는 오차 범위 안입니다. 흔히 말하는 "ECS가 몇 배 빠르다"보다 훨씬 작은 값입니다. 이 데모의 이전 버전은 세 가지 차이를 한 숫자에 섞어 놓았습니다.
+20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 차이의 대부분은 GPU 인스턴싱에서 나옵니다. Burst와 잡은 20,000개에서 약 1.3배를 더 얹고, 5,000개에서는 오차 범위 안입니다. 흔히 말하는 "ECS가 몇 배 빠르다"보다 훨씬 작은 값입니다. 이 데모의 이전 버전은 세 가지 차이를 한 숫자에 섞어 놓았습니다.
 
 **A\* ×1000**: 1,000회에 약 7.5~8.8 ms, gen0 GC 0회, 할당 0바이트.
 
