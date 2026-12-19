@@ -21,6 +21,7 @@ namespace UnityNextLab.Reward
         private Vector2[] _pos;
         private float[] _speed;
         private float[] _spin;
+        private float[] _size;
 
         private void Start()
         {
@@ -28,12 +29,14 @@ namespace UnityNextLab.Reward
             _pos = new Vector2[_count];
             _speed = new float[_count];
             _spin = new float[_count];
+            _size = new float[_count];
 
             for (int i = 0; i < _count; i++)
             {
                 _pos[i] = new Vector2(
-                    Mathf.Repeat(i * 0.7548777f, 1f) * 10f - 2f, // low-discrepancy spread; left side stays free for the HUD text
-                    Mathf.Repeat(i * 0.5698403f, 1f) * 10f - 5f);
+                    Hash(i, 12.9898f) * 18f - 9f, // scattered over the whole screen
+                    Hash(i, 78.233f) * 11f - 5.5f);
+                _size[i] = 0.35f + Mathf.Repeat(i * 0.2360680f, 1f) * 0.3f; // size variety reads as depth
                 _speed[i] = 1.5f + Mathf.Repeat(i * 0.381966f, 1f) * 3f;
                 _spin[i] = 90f + Mathf.Repeat(i * 0.618034f, 1f) * 180f;
             }
@@ -53,7 +56,7 @@ namespace UnityNextLab.Reward
                 _instances[i].objectToWorld = Matrix4x4.TRS(
                     new Vector3(_pos[i].x, _pos[i].y, 0f),
                     Quaternion.Euler(0f, 0f, angle),
-                    new Vector3(0.5f, 0.5f, 1f));
+                    new Vector3(_size[i], _size[i], 1f));
             }
 
             var rp = new RenderParams(_material)
@@ -63,6 +66,8 @@ namespace UnityNextLab.Reward
             var sp = new SpriteParams(_sprite, Color.white, SpriteMaskInteraction.None);
             Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
         }
+
+        private static float Hash(int i, float k) => Mathf.Repeat(Mathf.Sin(i * k) * 43758.5453f, 1f);
 
         private void RefreshLabel()
         {

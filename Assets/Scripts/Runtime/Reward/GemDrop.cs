@@ -10,6 +10,7 @@ namespace UnityNextLab.Reward
     {
         [SerializeField] private Sprite _gemSprite;
         [SerializeField] private Material _material;
+        [SerializeField] private Material _floorMaterial;
         [SerializeField] private CoinRain _coinRain;
         [SerializeField] private TMP_Text _label;
 
@@ -85,6 +86,17 @@ namespace UnityNextLab.Reward
             floor.transform.position = new Vector3(3f, -4.5f, 0f);
             var floorCol = floor.AddComponent<BoxCollider2D>();
             floorCol.size = new Vector2(14f, 1f);
+
+            // Visible ground matching the collider (textured quad, not a SpriteRenderer).
+            if (_floorMaterial)
+            {
+                var visual = new GameObject("FloorVisual");
+                visual.transform.SetParent(floor.transform, false);
+                visual.transform.localPosition = new Vector3(-3f, 0f, 0f); // widen the ground to the screen edges
+                visual.transform.localScale = new Vector3(22f, 1f, 1f);
+                visual.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+                visual.AddComponent<MeshRenderer>().sharedMaterial = _floorMaterial;
+            }
 
             for (int i = 0; i < 4; i++)
             {
