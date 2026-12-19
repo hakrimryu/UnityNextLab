@@ -1,8 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Hud.uss" />
-    <ui:VisualElement name="hud-root" class="hud-root">
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
 
-        <ui:VisualElement class="zone zone--top-left">
+        <ui:VisualElement class="zone zone--top-left" picking-mode="Ignore">
             <ui:VisualElement class="card">
                 <ui:VisualElement class="card-header">
                     <ui:Label class="card-title" text="COIN SHOWER" />
@@ -20,7 +20,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--top-right" style="align-items: flex-start;">
+        <ui:VisualElement class="zone zone--top-right" picking-mode="Ignore" style="align-items: flex-start;">
             <ui:VisualElement name="gem-card" class="card" style="display: none; width: 560px;">
                 <ui:VisualElement class="card-header">
                     <ui:Label class="card-title" text="GEM BOUNCE (rebound / ideal)" />
@@ -32,7 +32,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--nav">
+        <ui:VisualElement class="zone zone--nav" picking-mode="Ignore">
             <ui:VisualElement class="nav">
                 <ui:Button name="nav-back" class="nav-btn nav-btn--go" text="Back to Defense" />
                 <ui:Button name="nav-mode" class="nav-btn" text="Gem Test" />

@@ -6,12 +6,10 @@
     top: 0;
     right: 0;
     bottom: 0;
-    picking-mode: ignore;
 }
 
 .zone {
     position: absolute;
-    picking-mode: ignore;
 }
 
 .zone--top-left { left: 24px; top: 24px; width: 460px; }

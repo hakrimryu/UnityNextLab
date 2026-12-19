@@ -1,8 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Hud.uss" />
-    <ui:VisualElement name="hud-root" class="hud-root">
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
 
-        <ui:VisualElement class="zone zone--top-left">
+        <ui:VisualElement class="zone zone--top-left" picking-mode="Ignore">
             <ui:VisualElement name="hp-panel" class="card hp-panel">
                 <ui:VisualElement class="card-header">
                     <ui:Label class="card-title" text="BASE HP" />
@@ -34,20 +34,20 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--top-center">
+        <ui:VisualElement class="zone zone--top-center" picking-mode="Ignore">
             <ui:Label name="path-chip" class="chip" text="Path 0" />
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--top-right">
+        <ui:VisualElement class="zone zone--top-right" picking-mode="Ignore">
             <ui:Label name="quality-chip" class="chip chip--warn chip--hidden" text="Quality: Medium" />
             <ui:Label name="fps-chip" class="chip" text="60 FPS" />
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--bottom-left">
+        <ui:VisualElement class="zone zone--bottom-left" picking-mode="Ignore">
             <ui:Label name="turret-chip" class="chip" text="Turret: 0 shots" />
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--sheet">
+        <ui:VisualElement class="zone zone--sheet" picking-mode="Ignore">
             <ui:VisualElement name="page-base" class="page">
                 <ui:Label class="page-title" text="BASE COMMANDS" />
                 <ui:VisualElement class="row">
@@ -113,7 +113,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement class="zone zone--nav">
+        <ui:VisualElement class="zone zone--nav" picking-mode="Ignore">
             <ui:VisualElement class="nav">
                 <ui:Button name="nav-base" class="nav-btn" text="Base" />
                 <ui:Button name="nav-perf" class="nav-btn" text="Performance" />
