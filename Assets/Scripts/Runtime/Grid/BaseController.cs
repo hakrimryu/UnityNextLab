@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityNextLab.Core;
@@ -8,7 +7,6 @@ namespace UnityNextLab.Grid;
 public class BaseController : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
-    [SerializeField] private TMP_Text _hpLabel;
     [SerializeField] private Material _aliveMaterial;
     [SerializeField] private Material _knockedOutMaterial;
     [SerializeField] private int _damagePerHit = 30;
@@ -44,10 +42,6 @@ public class BaseController : MonoBehaviour
     {
         if (State.Hp == _shownHp) return;
         _shownHp = State.Hp;
-
-        _hpLabel.text = State.IsKnockedOut
-            ? $"Base HP: {State.Hp} / {PlayerState.MaxHp}  KNOCKED OUT"
-            : $"Base HP: {State.Hp} / {PlayerState.MaxHp}";
 
         _renderer.sharedMaterial = State.IsKnockedOut ? _knockedOutMaterial : _aliveMaterial;
     }

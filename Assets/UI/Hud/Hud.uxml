@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root">
+        <ui:VisualElement name="hp-panel" class="card hp-panel">
+            <ui:VisualElement class="card-header">
+                <ui:Label class="card-title" text="BASE HP" />
+                <ui:Label name="hp-state" class="card-badge" text="" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hp-track">
+                <ui:VisualElement name="hp-fill" class="hp-fill hp-fill--ok" />
+            </ui:VisualElement>
+            <ui:Label name="hp-value" class="hp-value" text="100 / 100" />
+        </ui:VisualElement>
+        <ui:VisualElement name="wave-panel" class="card wave-panel">
+            <ui:VisualElement class="card-header">
+                <ui:Label class="card-title" text="ENEMIES" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:VisualElement class="stat">
+                    <ui:Label name="stat-spawned-value" class="stat-value" text="0" />
+                    <ui:Label class="stat-caption" text="SPAWNED" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:Label name="stat-alive-value" class="stat-value" text="0" />
+                    <ui:Label class="stat-caption" text="ALIVE" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:Label name="stat-leaked-value" class="stat-value" text="0" />
+                    <ui:Label class="stat-caption" text="LEAKED" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

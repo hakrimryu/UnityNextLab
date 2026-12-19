@@ -150,9 +150,11 @@ namespace UnityNextLab.Reward
             if (!_gemMode)
             {
                 _label.text = string.Empty; // The coin label already advertises the G key.
+                _label.transform.parent.gameObject.SetActive(false);
                 return;
             }
 
+            _label.transform.parent.gameObject.SetActive(true);
             const float dropHeight = 5.75f;
             var sb = new System.Text.StringBuilder();
             sb.AppendLine("Gem bounce test (drop height ~5.75)");
