@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root">
+
+        <ui:VisualElement class="zone zone--top-left">
+            <ui:VisualElement class="card">
+                <ui:VisualElement class="card-header">
+                    <ui:Label class="card-title" text="COIN SHOWER" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-row">
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="stat-drawn-value" class="stat-value" text="0" />
+                        <ui:Label class="stat-caption" text="SPRITES DRAWN" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="stat-renderers-value" class="stat-value" text="0" />
+                        <ui:Label class="stat-caption" text="COIN OBJECTS" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--top-right" style="align-items: flex-start;">
+            <ui:VisualElement name="gem-card" class="card" style="display: none; width: 560px;">
+                <ui:VisualElement class="card-header">
+                    <ui:Label class="card-title" text="GEM BOUNCE (rebound / ideal)" />
+                </ui:VisualElement>
+                <ui:Label name="gem-row-0" class="line" text="" />
+                <ui:Label name="gem-row-1" class="line" text="" />
+                <ui:Label name="gem-row-2" class="line" text="" />
+                <ui:Label name="gem-row-3" class="line" text="" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--nav">
+            <ui:VisualElement class="nav">
+                <ui:Button name="nav-back" class="nav-btn nav-btn--go" text="Back to Defense" />
+                <ui:Button name="nav-mode" class="nav-btn" text="Gem Test" />
+                <ui:Button name="nav-drop" class="nav-btn" text="Drop Again" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

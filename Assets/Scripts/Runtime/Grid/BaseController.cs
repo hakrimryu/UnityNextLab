@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityNextLab.Core;
 
 namespace UnityNextLab.Grid;
@@ -16,27 +15,16 @@ public class BaseController : MonoBehaviour
 
     private int _shownHp = int.MinValue;
 
-    private void Start()
-    {
-        Refresh();
-    }
+    private void Start() => Refresh();
 
-    private void Update()
-    {
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
+    private void Update() => Refresh();
 
-        if (keyboard.spaceKey.wasPressedThisFrame)
-            State.Hp -= _damagePerHit;
+    // Button actions. The Hp property clamps every assignment to [0, 100].
+    public void Damage() => State.Hp -= _damagePerHit;
 
-        if (keyboard.hKey.wasPressedThisFrame)
-            State.Hp += _healAmount;
+    public void Heal() => State.Hp += _healAmount;
 
-        if (keyboard.rKey.wasPressedThisFrame)
-            State.Hp = PlayerState.MaxHp;
-
-        Refresh();
-    }
+    public void ResetHp() => State.Hp = PlayerState.MaxHp;
 
     private void Refresh()
     {

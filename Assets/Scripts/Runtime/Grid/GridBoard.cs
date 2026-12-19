@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityNextLab.Core;
 using UnityNextLab.Pathfinding;
 
 namespace UnityNextLab.Grid;
@@ -13,7 +13,6 @@ public class GridBoard : MonoBehaviour
     [SerializeField] private Material _groundMaterial;
     [SerializeField] private Material _obstacleMaterial;
     [SerializeField] private Material _pathMaterial;
-    [SerializeField] private TMP_Text _pathLabel;
     [SerializeField] private Camera _camera;
 
     private const int Size = 10;
@@ -29,6 +28,9 @@ public class GridBoard : MonoBehaviour
     public IReadOnlyList<Vector2Int> Path => _path;
 
     public GridPathfinder Pathfinder => _pathfinder;
+
+    // Number of steps of the current route, or -1 when the goal is unreachable.
+    public int PathSteps => _path.Count > 0 ? _path.Count - 1 : -1;
 
     // Raised after every recalculation so enemies can switch to the new route.
     public event Action PathChanged;
@@ -48,7 +50,10 @@ public class GridBoard : MonoBehaviour
 
         if (!mouse.leftButton.wasPressedThisFrame) return;
 
-        var ray = _camera.ScreenPointToRay(mouse.position.ReadValue());
+        var pointer = mouse.position.ReadValue();
+        if (UiGuard.Blocks(pointer)) return;
+
+        var ray = _camera.ScreenPointToRay(pointer);
         if (!Physics.Raycast(ray, out var hit)) return;
 
         var x = Mathf.RoundToInt(hit.point.x);
@@ -67,7 +72,7 @@ public class GridBoard : MonoBehaviour
 
     private void Recalculate()
     {
-        bool found = _pathfinder.FindPath(StartCell, GoalCell, _path);
+        _pathfinder.FindPath(StartCell, GoalCell, _path);
 
         for (int x = 0; x < Size; x++)
         {
@@ -89,8 +94,6 @@ public class GridBoard : MonoBehaviour
             var idx = cell.x * Size + cell.y;
             _tiles[idx].sharedMaterial = _pathMaterial;
         }
-
-        _pathLabel.text = found ? $"Path: {_path.Count - 1} steps" : "No path";
 
         PathChanged?.Invoke();
     }

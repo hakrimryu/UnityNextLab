@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using TMPro;
 using UnityEngine;
 using UnityNextLab.Grid;
 
@@ -11,7 +10,6 @@ namespace UnityNextLab.Benchmark;
 public class BenchPanel : MonoBehaviour
 {
     [SerializeField] private GridBoard _board;
-    [SerializeField] private TMP_Text _label;
     [SerializeField] private int _iterations = 1000;
 
     // Reusable buffer to avoid allocation inside the measurement loop.
@@ -21,18 +19,18 @@ public class BenchPanel : MonoBehaviour
     // RuntimeInformation.FrameworkDescription reports the actual .NET runtime name.
     // Unity 7 uses CoreCLR (.NET 10); Unity 6 (Mono) would report "Mono" instead and had a different GC.
 
-    private void Start()
-    {
-        _label.text = $"Runtime: {RuntimeInformation.FrameworkDescription}\nPress the button to run.";
-    }
+    public string Runtime => RuntimeInformation.FrameworkDescription;
 
-    // Called by the Run A* x1000 button via persistent listener.
+    // Last result as display text; empty until the first run.
+    public string Result { get; private set; } = string.Empty;
+
+    // Called by the "Run A*" button.
     public void Run()
     {
         var path = _board.Path;
         if (path.Count < 2)
         {
-            _label.text = "No path to benchmark";
+            Result = "No path to benchmark";
             return;
         }
 
@@ -61,8 +59,8 @@ public class BenchPanel : MonoBehaviour
         long allocated = GC.GetAllocatedBytesForCurrentThread() - bytes;
         int gcCount = GC.CollectionCount(0) - gen0;
 
-        // Label update outside the measured region.
+        // Result text is built outside the measured region.
         double ms = sw.Elapsed.TotalMilliseconds;
-        _label.text = $"Runtime: {RuntimeInformation.FrameworkDescription}\nA* x{_iterations}: {ms:F2} ms\nPer run: {ms * 1000.0 / _iterations:F1} us\nGC gen0 collections: {gcCount}\nAllocated: {allocated} B";
+        Result = $"A* x{_iterations}: {ms:F2} ms ({ms * 1000.0 / _iterations:F1} us per run)\nGC gen0 collections: {gcCount}   Allocated: {allocated} B";
     }
 }

@@ -1,34 +1,119 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Hud.uss" />
     <ui:VisualElement name="hud-root" class="hud-root">
-        <ui:VisualElement name="hp-panel" class="card hp-panel">
-            <ui:VisualElement class="card-header">
-                <ui:Label class="card-title" text="BASE HP" />
-                <ui:Label name="hp-state" class="card-badge" text="" />
+
+        <ui:VisualElement class="zone zone--top-left">
+            <ui:VisualElement name="hp-panel" class="card hp-panel">
+                <ui:VisualElement class="card-header">
+                    <ui:Label class="card-title" text="BASE HP" />
+                    <ui:Label name="hp-state" class="card-badge" text="" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hp-track">
+                    <ui:VisualElement name="hp-fill" class="hp-fill hp-fill--ok" />
+                </ui:VisualElement>
+                <ui:Label name="hp-value" class="hp-value" text="100 / 100" />
             </ui:VisualElement>
-            <ui:VisualElement class="hp-track">
-                <ui:VisualElement name="hp-fill" class="hp-fill hp-fill--ok" />
+            <ui:VisualElement name="wave-panel" class="card wave-panel">
+                <ui:VisualElement class="card-header">
+                    <ui:Label class="card-title" text="ENEMIES" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-row">
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="stat-spawned-value" class="stat-value" text="0" />
+                        <ui:Label class="stat-caption" text="SPAWNED" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="stat-alive-value" class="stat-value" text="0" />
+                        <ui:Label class="stat-caption" text="ALIVE" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat">
+                        <ui:Label name="stat-leaked-value" class="stat-value" text="0" />
+                        <ui:Label class="stat-caption" text="LEAKED" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="hp-value" class="hp-value" text="100 / 100" />
         </ui:VisualElement>
-        <ui:VisualElement name="wave-panel" class="card wave-panel">
-            <ui:VisualElement class="card-header">
-                <ui:Label class="card-title" text="ENEMIES" />
+
+        <ui:VisualElement class="zone zone--top-center">
+            <ui:Label name="path-chip" class="chip" text="Path 0" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--top-right">
+            <ui:Label name="quality-chip" class="chip chip--warn chip--hidden" text="Quality: Medium" />
+            <ui:Label name="fps-chip" class="chip" text="60 FPS" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--bottom-left">
+            <ui:Label name="turret-chip" class="chip" text="Turret: 0 shots" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--sheet">
+            <ui:VisualElement name="page-base" class="page">
+                <ui:Label class="page-title" text="BASE COMMANDS" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="btn-damage" class="btn btn--hurt" text="Damage -30" />
+                    <ui:Button name="btn-heal" class="btn btn--go" text="Heal +120" />
+                    <ui:Button name="btn-reset" class="btn" text="Reset HP" />
+                    <ui:Button name="btn-hitall" class="btn btn--hurt" text="Strike enemies -25" />
+                </ui:VisualElement>
+                <ui:Label class="hint" text="HP is clamped to 0-100, so Heal +120 never overshoots. Click a board tile to toggle a wall." />
             </ui:VisualElement>
-            <ui:VisualElement class="stat-row">
-                <ui:VisualElement class="stat">
-                    <ui:Label name="stat-spawned-value" class="stat-value" text="0" />
-                    <ui:Label class="stat-caption" text="SPAWNED" />
+
+            <ui:VisualElement name="page-perf" class="page">
+                <ui:Label class="page-title" text="PERFORMANCE" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="btn-bench" class="btn btn--go" text="Run A* x1000" />
+                    <ui:Label name="bench-info" class="line" text="" />
                 </ui:VisualElement>
-                <ui:VisualElement class="stat">
-                    <ui:Label name="stat-alive-value" class="stat-value" text="0" />
-                    <ui:Label class="stat-caption" text="ALIVE" />
+                <ui:VisualElement class="row">
+                    <ui:Label class="row-label" text="Swarm" />
+                    <ui:Button name="btn-swarm-off" class="btn seg" text="Off" />
+                    <ui:Button name="btn-swarm-go" class="btn seg" text="GameObjects" />
+                    <ui:Button name="btn-swarm-ecs" class="btn seg" text="ECS" />
                 </ui:VisualElement>
-                <ui:VisualElement class="stat">
-                    <ui:Label name="stat-leaked-value" class="stat-value" text="0" />
-                    <ui:Label class="stat-caption" text="LEAKED" />
+                <ui:Label name="swarm-info" class="line" text="" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="page-render" class="page">
+                <ui:Label class="page-title" text="RENDERING" />
+                <ui:VisualElement class="row">
+                    <ui:Label class="row-label" text="Light" />
+                    <ui:Button name="btn-light-0" class="btn seg" text="Day" />
+                    <ui:Button name="btn-light-1" class="btn seg" text="Dusk" />
+                    <ui:Button name="btn-light-2" class="btn seg" text="Night" />
                 </ui:VisualElement>
+                <ui:Label name="light-info" class="line" text="" />
+                <ui:VisualElement class="row" style="margin-top: 14px;">
+                    <ui:Label class="row-label" text="Shadows" />
+                    <ui:Button name="btn-cascade" class="btn" text="Cascade blend: ON" />
+                    <ui:Button name="btn-thermal" class="btn" text="Simulate thermal warning" />
+                </ui:VisualElement>
+                <ui:Label name="quality-info" class="line" text="" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="page-data" class="page">
+                <ui:Label class="page-title" text="SAVE AND STATICS" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="btn-newslot" class="btn" text="New slot" />
+                    <ui:Button name="btn-quicksave" class="btn" text="Quick save" />
+                    <ui:Button name="btn-load" class="btn btn--go" text="Load" />
+                </ui:VisualElement>
+                <ui:Label name="save-info" class="line" text="" />
+                <ui:Label name="hash-info" class="line" text="" />
+                <ui:Label name="statics-info" class="line" text="" />
+                <ui:Label class="hint" text="Plain statics keep growing across Play sessions when Domain Reload is off; AutoStaticsCleanup resets them." />
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <ui:VisualElement class="zone zone--nav">
+            <ui:VisualElement class="nav">
+                <ui:Button name="nav-base" class="nav-btn" text="Base" />
+                <ui:Button name="nav-perf" class="nav-btn" text="Performance" />
+                <ui:Button name="nav-render" class="nav-btn" text="Rendering" />
+                <ui:Button name="nav-data" class="nav-btn" text="Save" />
+                <ui:Button name="nav-reward" class="nav-btn nav-btn--go" text="Reward 2D" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
     </ui:VisualElement>
 </ui:UXML>

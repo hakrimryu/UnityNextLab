@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityNextLab.Core;
 using UnityNextLab.Grid;
@@ -11,7 +12,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float _speed = 2.5f;
 
     private GridBoard _board;
-    private Vector2Int[] _cells;
+    private readonly List<Vector2Int> _route = new();
     private int _index;
     private int _damage;
     private BaseController _base;
@@ -23,16 +24,20 @@ public class Enemy : MonoBehaviour
     // Reusable buffer for repath calculations.
     private readonly List<Vector2Int> _repathBuffer = new();
 
-    public void Initialize(GridBoard board, Vector2Int[] cells, BaseController target, int damage, Action<int> onArrived)
+    // The route as a span: arrays and lists convert to the ReadOnlySpan receiver of the extension block.
+    private ReadOnlySpan<Vector2Int> Cells => CollectionsMarshal.AsSpan(_route);
+
+    public void Initialize(GridBoard board, IReadOnlyList<Vector2Int> path, BaseController target, int damage, Action<int> onArrived)
     {
         _board = board;
-        _cells = cells;
+        _route.Clear();
+        for (int i = 0; i < path.Count; i++)
+            _route.Add(path[i]);
         _base = target;
         _damage = damage;
         _onArrived = onArrived;
         _index = 1;
-        // Array implicitly converts to ReadOnlySpan<Vector2Int> receiver.
-        transform.position = _cells.WorldPoint(0, Height);
+        transform.position = Cells.WorldPoint(0, Height);
 
         _board.PathChanged += Repath;
     }
@@ -46,28 +51,27 @@ public class Enemy : MonoBehaviour
     // Recalculate route from current position when the board path changes.
     private void Repath()
     {
-        if (_arrived || _cells == null) return;
+        if (_arrived || _route.Count == 0) return;
 
         var here = new Vector2Int(Mathf.RoundToInt(transform.position.x), Mathf.RoundToInt(transform.position.z));
         if (!_board.TryFindPathFrom(here, _repathBuffer)) return;
 
-        _cells = _repathBuffer.ToArray();
-        _index = 1;
-        if (_cells.Length < 2)
-            _index = _cells.Length;
+        _route.Clear();
+        _route.AddRange(_repathBuffer);
+        _index = Mathf.Min(1, _route.Count);
     }
 
     private void Update()
     {
-        if (_cells == null) return;
+        if (_route.Count == 0) return;
 
-        if (_index >= _cells.Length)
+        if (_index >= _route.Count)
         {
             Arrive();
             return;
         }
 
-        var goal = _cells.WorldPoint(_index, Height);
+        var goal = Cells.WorldPoint(_index, Height);
 
         // Face the travel direction (the model's front is +Z); turn smoothly at corners.
         var dir = goal - transform.position;
@@ -80,7 +84,7 @@ public class Enemy : MonoBehaviour
         if (transform.position.SqrDistanceXZ(goal) < 0.0001f)
             _index++;
 
-        if (_index >= _cells.Length)
+        if (_index >= _route.Count)
             Arrive();
     }
 

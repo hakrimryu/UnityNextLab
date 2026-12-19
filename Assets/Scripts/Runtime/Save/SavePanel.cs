@@ -1,68 +1,46 @@
 using System.IO;
-using TMPro;
 using UnityEngine;
 using UnityNextLab.Grid;
 
-namespace UnityNextLab.Save
+namespace UnityNextLab.Save;
+
+// Save/load actions for the HUD buttons; the HUD reads Service and LastAction to display the state.
+public class SavePanel : MonoBehaviour
 {
-    public class SavePanel : MonoBehaviour
+    [SerializeField] private BaseController _base;
+
+    public SaveService Service { get; private set; }
+    public string LastAction { get; private set; } = "Ready";
+
+    private void Awake()
     {
-        [SerializeField] private BaseController _base;
-        [SerializeField] private TMP_Text _label;
+        // JSON is saved to Application.persistentDataPath (platform-specific user data folder).
+        Service = new SaveService(Path.Combine(Application.persistentDataPath, "save_slots.json"));
+    }
 
-        private SaveService _service;
-        private string _lastAction = "Ready";
+    public void NewSlot()
+    {
+        Service.NewSlot(_base.State.Hp);
+        LastAction = $"New slot saved (HP {_base.State.Hp})";
+    }
 
-        private void Start()
+    public void QuickSave()
+    {
+        LastAction = Service.QuickSave(_base.State.Hp)
+            ? $"Quick saved (HP {_base.State.Hp})"
+            : "Quick save skipped: no slot yet";
+    }
+
+    public void Load()
+    {
+        if (Service.Load() is int hp)
         {
-            // JSON is saved to Application.persistentDataPath (platform-specific user data folder).
-            _service = new SaveService(Path.Combine(Application.persistentDataPath, "save_slots.json"));
-            Refresh();
+            _base.State.Hp = hp;
+            LastAction = $"Loaded HP {hp}";
         }
-
-        public void NewSlot()
+        else
         {
-            _service.NewSlot(_base.State.Hp);
-            _lastAction = $"New slot saved (HP {_base.State.Hp})";
-            Refresh();
-        }
-
-        public void QuickSave()
-        {
-            _lastAction = _service.QuickSave(_base.State.Hp)
-                ? $"Quick saved (HP {_base.State.Hp})"
-                : "Quick save skipped: no slot yet";
-            Refresh();
-        }
-
-        public void Load()
-        {
-            var hp = _service.Load();
-            if (hp.HasValue)
-            {
-                _base.State.Hp = hp.Value;
-                _lastAction = $"Loaded HP {hp.Value}";
-            }
-            else
-            {
-                _lastAction = "Load skipped: no slot yet";
-            }
-            Refresh();
-        }
-
-        private void Refresh()
-        {
-            var latest = _service.Latest;
-            var latestId = latest != null ? latest.Id : "none";
-            var prev = _service.PreviousRunHash;
-            var prevLabel = prev == 0 ? "first run" : (_service.CurrentRunHash == prev ? "SAME" : "DIFFERENT");
-
-            _label.text =
-                $"Slots: {_service.SlotCount} | latest: {latestId}\n" +
-                $"Action: {_lastAction}\n" +
-                $"GetHashCode: {_service.CurrentRunHash}\n" +
-                $"Previous run: {prev} ({prevLabel})\n" +
-                $"Stable hash: {SaveService.StableHash("UnityNextLab"):X8} (same every run)";
+            LastAction = "Load skipped: no slot yet";
         }
     }
 }

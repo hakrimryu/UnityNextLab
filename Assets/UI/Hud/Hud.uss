@@ -1,12 +1,27 @@
-/* Cards use box-shadow, which Unity 7 USS supports natively. */
+/* Shared HUD styles. Cards use box-shadow, which Unity 7 USS supports natively. */
 
 .hud-root {
     position: absolute;
-    left: 24px;
-    top: 24px;
-    width: 480px;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     picking-mode: ignore;
 }
+
+.zone {
+    position: absolute;
+    picking-mode: ignore;
+}
+
+.zone--top-left { left: 24px; top: 24px; width: 460px; }
+.zone--top-right { right: 24px; top: 24px; flex-direction: row; align-items: center; }
+.zone--top-center { left: 0; right: 0; top: 24px; align-items: center; }
+.zone--bottom-left { left: 24px; bottom: 24px; }
+.zone--sheet { left: 0; right: 0; bottom: 128px; align-items: center; }
+.zone--nav { left: 0; right: 0; bottom: 24px; align-items: center; }
+
+/* ---------- cards and chips ---------- */
 
 .card {
     background-color: rgba(14, 20, 32, 0.92);
@@ -41,9 +56,25 @@
     display: none;
 }
 
-.card-badge--visible {
-    display: flex;
+.card-badge--visible { display: flex; }
+
+.chip {
+    background-color: rgba(14, 20, 32, 0.88);
+    border-radius: 20px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    padding: 6px 18px;
+    margin-left: 10px;
+    font-size: 22px;
+    color: rgb(225, 232, 245);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.45);
 }
+
+.chip--warn { color: rgb(255, 205, 90); border-color: rgba(255, 205, 90, 0.55); }
+.chip--bad { color: rgb(255, 120, 120); border-color: rgba(255, 120, 120, 0.55); }
+.chip--hidden { display: none; }
+
+/* ---------- HP card ---------- */
 
 .hp-track {
     height: 28px;
@@ -53,21 +84,9 @@
     overflow: hidden;
 }
 
-.hp-fill {
-    height: 100%;
-    width: 100%;
-    border-radius: 14px;
-}
-
-.hp-fill--ok {
-    background-color: rgb(70, 200, 110);
-    box-shadow: 0 0 12px 0 rgba(70, 200, 110, 0.55);
-}
-
-.hp-fill--low {
-    background-color: rgb(230, 70, 70);
-    box-shadow: 0 0 12px 0 rgba(230, 70, 70, 0.55);
-}
+.hp-fill { height: 100%; width: 100%; border-radius: 14px; }
+.hp-fill--ok { background-color: rgb(70, 200, 110); box-shadow: 0 0 12px 0 rgba(70, 200, 110, 0.55); }
+.hp-fill--low { background-color: rgb(230, 70, 70); box-shadow: 0 0 12px 0 rgba(230, 70, 70, 0.55); }
 
 .hp-value {
     font-size: 28px;
@@ -76,25 +95,97 @@
     margin-top: 8px;
 }
 
-.stat-row {
+.stat-row { flex-direction: row; justify-content: space-between; }
+.stat { flex-grow: 1; flex-basis: 0; align-items: center; }
+.stat-value { font-size: 36px; color: rgb(235, 240, 250); -unity-font-style: bold; }
+.stat-caption { font-size: 16px; color: rgb(150, 170, 200); letter-spacing: 2px; }
+
+/* ---------- bottom navigation bar ---------- */
+
+.nav {
     flex-direction: row;
-    justify-content: space-between;
+    background-color: rgba(10, 15, 26, 0.94);
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    padding: 8px;
+    box-shadow: 0 10px 24px 0 rgba(0, 0, 0, 0.6);
 }
 
-.stat {
-    flex-grow: 1;
-    flex-basis: 0;
-    align-items: center;
-}
-
-.stat-value {
-    font-size: 36px;
-    color: rgb(235, 240, 250);
+.nav-btn {
+    min-width: 210px;
+    height: 76px;
+    margin: 0 4px;
+    padding: 0 24px;
+    border-color: rgba(0, 0, 0, 0);
+    font-size: 26px;
+    color: rgb(190, 202, 225);
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-bottom-color: rgba(255, 255, 255, 0);
+    border-radius: 12px;
     -unity-font-style: bold;
 }
 
-.stat-caption {
-    font-size: 16px;
-    color: rgb(150, 170, 200);
-    letter-spacing: 2px;
+.nav-btn:hover { background-color: rgba(255, 255, 255, 0.10); color: rgb(255, 255, 255); }
+.nav-btn--on { color: rgb(255, 214, 102); border-bottom-color: rgb(255, 196, 60); background-color: rgba(255, 196, 60, 0.10); }
+.nav-btn--go { color: rgb(150, 225, 255); }
+
+/* ---------- sheet (panel above the bar) ---------- */
+
+.page {
+    display: none;
+    width: 1040px;
+    background-color: rgba(14, 20, 32, 0.95);
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    padding: 20px 28px 24px 28px;
+    box-shadow: 0 12px 28px 0 rgba(0, 0, 0, 0.6);
 }
+
+.page--on { display: flex; }
+
+.page-title {
+    font-size: 22px;
+    color: rgb(150, 170, 200);
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.row { flex-direction: row; align-items: center; margin-bottom: 12px; }
+.row-label { width: 150px; font-size: 22px; color: rgb(150, 170, 200); }
+
+.line { font-size: 24px; color: rgb(228, 235, 248); margin-top: 2px; }
+.hint { font-size: 20px; color: rgb(130, 148, 178); margin-top: 6px; }
+
+/* ---------- buttons ---------- */
+
+.btn {
+    height: 64px;
+    min-width: 200px;
+    margin: 0 10px 0 0;
+    padding: 0 22px;
+    font-size: 24px;
+    color: rgb(240, 245, 255);
+    background-color: rgb(46, 66, 104);
+    border-width: 0;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 12px;
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.btn:hover { background-color: rgb(64, 90, 140); }
+.btn:active { background-color: rgb(34, 50, 82); scale: 0.97 0.97; }
+
+.btn--go { background-color: rgb(40, 130, 84); }
+.btn--go:hover { background-color: rgb(52, 160, 104); }
+.btn--hurt { background-color: rgb(150, 54, 62); }
+.btn--hurt:hover { background-color: rgb(184, 68, 78); }
+
+.seg { min-width: 150px; background-color: rgb(32, 44, 70); }
+.seg--on { background-color: rgb(255, 196, 60); color: rgb(30, 24, 8); }
+.seg--on:hover { background-color: rgb(255, 208, 96); }

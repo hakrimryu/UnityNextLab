@@ -5,6 +5,8 @@ namespace UnityNextLab.Turrets;
 
 public class Projectile : MonoBehaviour
 {
+    private const float HitRadiusSqr = 0.15f * 0.15f;
+
     private EnemyHealth _target;
     private int _damage;
     private float _speed;
@@ -29,8 +31,7 @@ public class Projectile : MonoBehaviour
             _target.transform.position,
             _speed * Time.deltaTime);
 
-        float distance = Vector3.Distance(transform.position, _target.transform.position);
-        if (distance < 0.15f)
+        if ((transform.position - _target.transform.position).sqrMagnitude < HitRadiusSqr)
         {
             _target.TakeDamage(_damage);
             Destroy(gameObject);

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Entities;
 using UnityEngine;
 using UnityNextLab.Core;
@@ -9,8 +10,17 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private int _maxHealth = 100;
     [SerializeField] private Renderer _renderer;
 
+    // Every live enemy registers itself, so turrets and the HUD never need FindObjectsByType.
+    // Enemies remove themselves in OnDisable, so the list is empty again after Play Mode stops.
+    private static readonly List<EnemyHealth> s_active = new();
+    public static IReadOnlyList<EnemyHealth> Active => s_active;
+
     private MaterialPropertyBlock _block;
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+    private void OnEnable() => s_active.Add(this);
+
+    private void OnDisable() => s_active.Remove(this);
 
     private void Awake()
     {

@@ -1,7 +1,7 @@
 #nullable enable
 
-// Unity 6 (C# 9): no required members / init-only records for save data like this.
-// C# 11 adds required members and init-only setters on records.
+// Records and init-only setters are C# 9, but required members are C# 11, which Unity 6 (C# 9) cannot compile.
+// "required" makes a missing Id or SavedHp a compile error instead of a silent default.
 // BinaryFormatter is obsolete in .NET 10; System.Text.Json is used instead.
 namespace UnityNextLab.Save;
 

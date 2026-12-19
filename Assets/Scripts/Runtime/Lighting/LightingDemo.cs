@@ -1,20 +1,18 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace UnityNextLab.Lighting;
 
-// Physical light units: sun in lux, lamps in lumen, camera exposure in EV100 (Unity 6 URP had unitless intensities).
+// Physical light units: sun in lux, lamps in lumen, camera exposure in EV100.
+// Unity 6 URP lights used unitless intensities (not verified against Unity 6 in this project).
 public class LightingDemo : MonoBehaviour
 {
     [SerializeField] private Light _sun;
     [SerializeField] private Volume _volume;
     [SerializeField] private Light[] _lamps;
-    [SerializeField] private TMP_Text _label;
 
-    private const float LampLumen = 3000f;
+    public const float LampLumen = 3000f;
 
     private readonly record struct Preset(string Name, float SunLux, Color SunColor, Vector3 SunEuler, float Ev100, float AmbientScale);
 
@@ -49,29 +47,22 @@ public class LightingDemo : MonoBehaviour
         Apply();
     }
 
-    private void Update()
+    public string PresetName => Presets[_presetIndex].Name;
+    public float SunLux => Presets[_presetIndex].SunLux;
+    public float Ev100 => Presets[_presetIndex].Ev100;
+    public int PresetIndex => _presetIndex;
+    public bool CascadeBlendOn => _cascadeBlendOn;
+
+    public void SetPreset(int index)
     {
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        _presetIndex = Mathf.Clamp(index, 0, Presets.Length - 1);
+        Apply();
+    }
 
-        bool changed = false;
-
-        if (keyboard.lKey.wasPressedThisFrame)
-        {
-            _presetIndex = (_presetIndex + 1) % Presets.Length;
-            changed = true;
-        }
-
-        if (keyboard.kKey.wasPressedThisFrame)
-        {
-            _cascadeBlendOn = !_cascadeBlendOn;
-            changed = true;
-        }
-
-        if (changed)
-        {
-            Apply();
-        }
+    public void ToggleCascadeBlend()
+    {
+        _cascadeBlendOn = !_cascadeBlendOn;
+        Apply();
     }
 
     private void Apply()
@@ -107,16 +98,6 @@ public class LightingDemo : MonoBehaviour
                 shadows.cascadeBorder1.Override(border);
                 shadows.cascadeBorder2.Override(border);
             }
-        }
-
-        // Update label.
-        if (_label != null)
-        {
-            _label.text =
-                $"Light: {preset.Name}  {preset.SunLux:N0} lux  EV {preset.Ev100:0.#}\n" +
-                $"Lamps: {LampLumen:N0} lm each\n" +
-                $"Cascade blend: {(_cascadeBlendOn ? "ON" : "OFF")}\n" +
-                "L: day/dusk/night   K: blend";
         }
     }
 }
