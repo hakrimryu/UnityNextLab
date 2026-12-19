@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GridDefense.unity
     guid: c9dd58669dd7ff24b86c9d2235e52dfa
+  - enabled: 1
+    path: Assets/Scenes/Reward2D.unity
+    guid: c55abb1774e5a8944bb62869ded5b2e6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
