@@ -8,11 +8,11 @@ using UnityEngine.Rendering;
 
 namespace UnityNextLab.Swarm;
 
-// Each mode changes ONE thing so the FPS numbers can be compared fairly:
+// Three ways to move and draw the same agents:
 //   GameObjects: one MeshRenderer + one Update() per agent, drawn one by one.
 //   Instanced:   plain managed array, one main-thread loop, drawn with GPU instancing.
 //   Ecs:         ECS component data, Burst-compiled parallel IJobChunk, drawn with the same instancing.
-// Instanced vs GameObjects isolates instancing; Ecs vs Instanced isolates Burst + parallel jobs + data layout.
+// Instanced and Ecs share the same drawing. GameObjects also pays for per-agent Update() and Transform writes.
 public enum SwarmMode { Off, GameObjects, Instanced, Ecs }
 
 public class SwarmController : MonoBehaviour

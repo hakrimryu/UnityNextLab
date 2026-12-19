@@ -1,4 +1,4 @@
-// Unity 7 b2 reportedly changes the 2D contact resolution order (unverified here), so each measured rebound
+// The Unity 7 b2 notes say bouncing is now resolved after the rest of the contact solving, so each measured rebound
 // is shown next to the ideal height e^2 * drop height.
 using UnityEngine;
 

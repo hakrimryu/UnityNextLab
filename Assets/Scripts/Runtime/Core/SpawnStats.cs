@@ -6,7 +6,7 @@ using Unity.Scripting.LifecycleManagement;
 // Plain static: survives Play Mode restarts when Domain Reload is disabled.
 public static class PlainStats { public static int Spawned; public static int PlayCount; }
 
-// Unity 7: statics of this class are reset automatically when Play Mode starts.
+// Unity 6.5 and later: statics of this class are reset automatically when Play Mode starts.
 // The class must be partial (and so must every containing type).
 [AutoStaticsCleanup]
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }

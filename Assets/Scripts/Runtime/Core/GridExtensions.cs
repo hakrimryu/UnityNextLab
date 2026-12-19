@@ -23,8 +23,8 @@ public static class GridExtensions
         }
     }
 
-    // Span receiver allows arrays to be used directly via implicit conversion.
-    // Unity 6 (C# 9): required explicit .AsSpan() or index-based access.
+    // C# 14 also applies the array-to-span conversion to extension receivers, so arrays work directly.
+    // Unity 6 (C# 9): an array receiver needed an explicit .AsSpan().
     extension(ReadOnlySpan<Vector2Int> cells)
     {
         public Vector3 WorldPoint(int index, float height = 0f) => Vector3.FromCell(cells[index], height);

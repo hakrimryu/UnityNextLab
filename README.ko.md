@@ -39,7 +39,7 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 
 | 영역 | 변경점 | 출처 |
 |---|---|---|
-| 언어 | C# 14(Unity 6는 C# 9): `field`, 확장 멤버, null 조건부 대입, 1급 `Span`, 사용자 정의 복합 대입, 그리고 C# 10~13 전체(`required`, 컬렉션 식, 주 생성자) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
+| 언어 | C# 14(Unity 6는 C# 9): `field`, 확장 멤버, null 조건부 대입, 1급 `Span`, 사용자 정의 복합 대입, 그리고 C# 10~13 전체(`required`, 컬렉션 식, 주 생성자). 지원하는 플랫폼에서만 쓸 수 있고 나머지는 .NET Standard 2.1과 C# 9 그대로입니다 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | 런타임 | Mono가 CoreCLR(.NET 10 기본 클래스 라이브러리)로 교체, 도메인 리로드 대신 코드 리로드 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
 | ECS | 데이터 컴포넌트가 GameObject 위에 존재하고 MonoBehaviour에서 읽고 쓸 수 있음 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced`(6.5에서 추가), 2D 물리 바운스를 접촉 계산 이후에 처리 | [레퍼런스](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
@@ -66,7 +66,7 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 
 ## 기능 목록
 
-영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 약 4.5 FPS로 화면을 캡처한 것이라 안에 보이는 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고).
+영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 약 4.5 FPS로 화면을 캡처한 것이라 안에 보이는 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고). V5는 쓰지 않는 번호입니다.
 
 | # | 기능 | 코드 | 문서 | 미디어 |
 |---|---|---|---|---|
@@ -74,10 +74,9 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [영상](docs/media/v02_field_clamp.mp4) |
 | V3 | 확장 속성 | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [영상](docs/media/v02_field_clamp.mp4) |
 | V4 | null 조건부 대입 | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [영상](docs/media/v18_save.mp4) |
-| V5 | AI 규칙 파일에 C# 14 사용 가능을 알려 주기 | — | — | — |
 | V6 | .NET 10 `PriorityQueue` | [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L15) | [API](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2) | [영상](docs/media/v06_astar_repath.mp4) |
 | V7 | Mono에서 CoreCLR로 | [BenchPanel.cs](Assets/Scripts/Runtime/Benchmark/BenchPanel.cs#L50-L51) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v07_bench.mp4) |
-| V8 | 코드 리로드, `[AutoStaticsCleanup]` | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v18_save.mp4) |
+| V8 | 코드 리로드, `[AutoStaticsCleanup]`(6.5) | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [특성](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html), [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v18_save.mp4) |
 | V9 | GameObject의 ECS 데이터 컴포넌트 | [HealthData.cs](Assets/Scripts/Runtime/Core/HealthData.cs#L6) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V10 | `GetComponentData` / `SetComponentData` | [EnemyHealth.cs](Assets/Scripts/Runtime/Enemies/EnemyHealth.cs#L31-L44) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v02_field_clamp.mp4) |
 | V11 | ECS + Burst 스웜 | [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v11_swarm.mp4) |
@@ -90,7 +89,7 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 | V18 | `System.Text.Json`, 실행마다 달라지는 `GetHashCode` | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) | [JSON](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide) | [영상](docs/media/v18_save.mp4) |
 | V19 | UI Toolkit `box-shadow` | [Hud.uss](Assets/UI/Hud/Hud.uss#L31) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [이미지](docs/media/hud_overview.png) |
 | V20 | 광원 단위, 캐스케이드 블렌드 | [LightingDemo.cs](Assets/Scripts/Runtime/Lighting/LightingDemo.cs#L40) | [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | [영상](docs/media/v20_lighting.mp4) |
-| V21 | C# 10~13: `record`, `required`, 컬렉션 식, 주 생성자 | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
+| V21 | C# 11~12: `required`, 컬렉션 식, 주 생성자 | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
 
 ## 기능 상세
 
@@ -193,9 +192,9 @@ public static DamageTally operator +(DamageTally t, int amount) => new DamageTal
 public void operator +=(int amount) => Total += amount;
 ```
 
-`List<T>`와 배열은 `ReadOnlySpan<T>`로 암시적 변환되므로 `ReadOnlySpan<Vector2Int>`에 대한 확장이 둘 모두에 동작합니다([Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) 참고). C# 9에서는 `.AsSpan()`을 부르거나 직접 인덱싱해야 했습니다.
+이제 배열이 확장 멤버의 수신자일 때도 `ReadOnlySpan<T>`로 변환되어, `ReadOnlySpan<Vector2Int>`에 만든 확장을 배열에서 바로 부를 수 있습니다. C# 9에서는 먼저 `.AsSpan()`을 불러야 했습니다. `List<T>`에는 이런 변환이 없어서 이 프로젝트는 `CollectionsMarshal.AsSpan`을 거칩니다([Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) 참고).
 
-#### V21: C# 10~13
+#### V21: C# 11~12
 
 코드: [SaveData.cs#L8-L18](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [SaveService.cs#L13](Assets/Scripts/Runtime/Save/SaveService.cs#L13), [GridPathfinder.cs#L9](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) · 문서: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [record](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [required](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required), [컬렉션 식](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 
@@ -225,8 +224,10 @@ public class GridPathfinder
     private readonly bool[] _blocked;
     public GridPathfinder(int width, int height) { _width = width; _height = height; _blocked = new bool[width * height]; }
     private static readonly Vector2Int[] Directions = new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
-    private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 }
+
+// SaveService
+private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 ```
 
 ```csharp
@@ -236,6 +237,8 @@ public class GridPathfinder(int width, int height)
     private readonly bool[] _blocked = new bool[width * height];
     private static readonly Vector2Int[] Directions = [Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down];
 }
+
+// SaveService
 private readonly List<SaveSlot> _slots = [];
 ```
 
@@ -278,15 +281,15 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 코드: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · 미디어: [Save 영상](docs/media/v18_save.mp4)의 "Plain static / AutoStaticsCleanup" 줄 · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-코드 리로드는 `AssemblyLoadContext`를 여러 개 두고 바뀐 코드만 다시 불러옵니다. 도메인 리로드를 건너뛰면 Play 세션 사이에 정적 필드가 초기화되지 않는데, Unity 6의 빠른 Play 모드 진입에서도 마찬가지였습니다. Unity 7 b2에는 이를 초기화하는 `[AutoStaticsCleanup]`(클래스가 `partial`이어야 함)이 있습니다. 이 특성의 문서 페이지는 찾지 못했습니다. b2에서 컴파일되고 동작해서 그대로 썼습니다.
+코드 리로드는 `AssemblyLoadContext`를 여러 개 두고 바뀐 코드만 다시 불러옵니다. 도메인 리로드를 건너뛰면 Play 세션 사이에 정적 필드가 초기화되지 않는데, Unity 6의 빠른 Play 모드 진입에서도 마찬가지였습니다. [`[AutoStaticsCleanup]`](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html)을 붙이면 자동으로 초기화됩니다(클래스가 `partial`이어야 함). Unity 6.5 문서부터 나오는 특성이라, 7의 새 기능이 아니라 6.0~6.4 대비 변화입니다.
 
 ```csharp
-// Before (Unity 6): 직접 초기화, 예를 들어 [RuntimeInitializeOnLoadMethod]
+// Before (Unity 6.0-6.4): 직접 초기화, 예를 들어 [RuntimeInitializeOnLoadMethod]
 public static class Stats { public static int Spawned; [RuntimeInitializeOnLoadMethod] static void Reset() => Spawned = 0; }
 ```
 
 ```csharp
-// After (Unity 7)
+// After (6.5 이후)
 [AutoStaticsCleanup]
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }
 ```
@@ -297,7 +300,7 @@ https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 코드: [SaveService.cs#L18](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) · 문서: [System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter는 obsolete](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide)
 
-`BinaryFormatter`는 obsolete이므로 세이브는 `System.Text.Json`을 씁니다. .NET에서 `string.GetHashCode()`는 프로세스마다 무작위이므로 저장해 둔 해시는 실행할 때마다 달라집니다. Save 탭은 이번 실행의 해시와 이전 실행의 해시를 나란히 보여 줍니다. 계속 유지해야 하는 ID에는 안정적인 해시도 함께 기록합니다.
+`BinaryFormatter`는 obsolete이므로 세이브는 `System.Text.Json`을 씁니다. .NET에서 `string.GetHashCode()`는 프로세스마다 무작위이므로 저장해 둔 해시는 앱이나 에디터를 다시 켜면 달라집니다. 같은 에디터 세션에서 Play만 다시 누르면 그대로입니다. Save 탭은 이번 실행의 해시와 이전 실행의 해시를 나란히 보여 줍니다. 계속 유지해야 하는 ID에는 안정적인 해시도 함께 기록합니다.
 
 ### GameObject 위의 ECS 데이터
 
@@ -330,7 +333,7 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 코드: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-공정한 비교를 위해 세 모드는 한 번에 한 가지씩만 다르게 했습니다. GameObjects(에이전트마다 렌더러 하나), Instanced(일반 배열, 메인 스레드 루프, GPU 인스턴싱), ECS(컴포넌트 데이터와 Burst로 컴파일한 병렬 `IJobChunk`, 같은 인스턴싱)입니다. 수치는 [벤치마크](#벤치마크)에 있습니다.
+세 모드는 같은 에이전트를 서로 다른 방식으로 움직입니다. GameObjects(에이전트마다 렌더러, Transform, `Update()` 하나씩), Instanced(일반 배열, 메인 스레드 루프, GPU 인스턴싱), ECS(컴포넌트 데이터와 Burst로 컴파일한 병렬 `IJobChunk`, 같은 인스턴싱)입니다. 수치는 [벤치마크](#벤치마크)에 있습니다.
 
 ### 2D
 
@@ -362,7 +365,7 @@ https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 코드: [GemDrop.cs#L92](Assets/Scripts/Runtime/Reward/GemDrop.cs#L92) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [7000.0.0a7](https://unity.com/releases/editor/alpha/7000.0.0a7)
 
-릴리스 노트에 따르면 매 스텝 나머지 접촉 계산이 끝난 뒤에 바운스를 처리하도록 바뀌어 바운스 정확도가 좋아졌습니다. 노트가 설명하는 것은 저수준 `PhysicsWorld` API입니다. 이 데모는 일반 `Rigidbody2D`와 `PhysicsMaterial2D`를 쓰며, 같은 변경이 거기에도 적용되는지는 노트만으로 확인하지 못했습니다. 대신 데모는 측정값을 보여 줍니다. 반발 높이를 이상값 `e² × 낙하 높이`로 나눈 값이 작성자 PC에서 약 0.04 / 0.50 / 2.07 / 4.71(이상값 0 / 0.52 / 2.07 / 4.66)이었습니다. 저수준 API는 [관련 실험](#관련-실험)을 참고하세요.
+릴리스 노트에 따르면 매 스텝 나머지 접촉 계산이 끝난 뒤에 바운스를 처리하도록 바뀌어 바운스 정확도가 좋아졌습니다. 노트가 설명하는 것은 저수준 `PhysicsWorld` API입니다. 이 데모는 일반 `Rigidbody2D`와 `PhysicsMaterial2D`를 쓰며, 같은 변경이 거기에도 적용되는지는 노트만으로 확인하지 못했습니다. 대신 데모는 측정한 반발 높이를 이상값 `e² × 낙하 높이`와 나란히 보여 줍니다. 작성자 PC에서는 약 0.04 / 0.50 / 2.07 / 4.71이었고 이상값은 0 / 0.52 / 2.07 / 4.66입니다(월드 단위). 저수준 API는 [관련 실험](#관련-실험)을 참고하세요.
 
 #### V16: Device Simulator CPU/GPU 사용률과 Adaptive Performance
 
@@ -420,17 +423,13 @@ Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 
 
 ![로컬](docs/media/transform_local.png) ![월드](docs/media/transform_world.png)
 
-*-45도 회전한 포탑을 Inspector에서 로컬 값과 월드 값으로 본 모습(Step 14를 만들 때 찍은 것이라 Turret 컴포넌트는 그 뒤로 바뀌었습니다). 2026-12-19 촬영.* 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
+*-45도 회전한 포탑을 Inspector에서 로컬 값과 월드 값으로 본 모습(이전 빌드에서 찍은 것이라 Turret 컴포넌트는 그 뒤로 바뀌었습니다). 2026-12-19 촬영.* 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
 #### V14: Build Analysis "Referenced By"
 
 ![Referenced By](docs/media/build_analysis_referenced_by.png)
 
 *코인 텍스처가 빌드에 들어간 이유: 트리가 그것을 참조하는 Material을 보여 줍니다. 2026-12-19 촬영.* 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
-
-#### V5: 기능이 아니라 팁
-
-AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14를 써도 된다고 적어 두세요. 안 그러면 계속 C# 9로 짭니다.
 
 ## 벤치마크
 
@@ -443,7 +442,9 @@ AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14를 써도 된다고 적�
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | 약 149 |
 
-20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 차이의 대부분은 GPU 인스턴싱에서 나옵니다. Burst와 잡은 20,000개에서 약 1.3배를 더 얹고, 5,000개에서는 오차 범위 안입니다. 흔히 말하는 "ECS가 몇 배 빠르다"보다 훨씬 작은 값입니다. 이 데모의 이전 버전은 세 가지 차이를 한 숫자에 섞어 놓았습니다.
+20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 가장 큰 차이는 GameObjects에서 Instanced로 갈 때 납니다. 이때 에이전트별 렌더러, Transform, `Update()` 호출이 한꺼번에 없어지므로 인스턴싱만의 효과가 얼마인지는 알 수 없습니다. Instanced와 ECS는 그리는 방식이 같습니다. Burst, 병렬 잡, ECS 데이터 배치를 합친 효과는 20,000개에서 약 1.3배이고, 5,000개에서는 오차 범위 안입니다.
+
+![ECS + Burst 모드의 에이전트 20,000개](docs/media/swarm_ecs_20000.png)
 
 **A\* ×1000**: 1,000회에 약 7.5~8.8 ms, gen0 GC 0회, 할당 0바이트.
 

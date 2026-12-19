@@ -39,7 +39,7 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 
 | 領域 | 変更点 | 出典 |
 |---|---|---|
-| 言語 | C# 14（Unity 6 は C# 9）: `field`、拡張メンバー、null 条件付き代入、ファーストクラスの `Span`、ユーザー定義の複合代入、さらに C# 10〜13 のすべて（`required`、コレクション式、プライマリコンストラクター） | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
+| 言語 | C# 14（Unity 6 は C# 9）: `field`、拡張メンバー、null 条件付き代入、ファーストクラスの `Span`、ユーザー定義の複合代入、さらに C# 10〜13 のすべて（`required`、コレクション式、プライマリコンストラクター）。対応プラットフォームのみで、それ以外は .NET Standard 2.1 と C# 9 のままです | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | ランタイム | Mono が .NET 10 の基本クラスライブラリを持つ CoreCLR に置き換わり、ドメインリロードの代わりにコードリロード | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
 | ECS | データコンポーネントを GameObject 上に置き、MonoBehaviour から読み書きできる | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced`（6.5 で追加）、2D 物理のバウンスを接触解決の後で処理 | [リファレンス](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
@@ -66,7 +66,7 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 
 ## 機能一覧
 
-各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画は約 4.5 FPS で画面を録ったものなので、中に映る FPS の数字はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。
+各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画は約 4.5 FPS で画面を録ったものなので、中に映る FPS の数字はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。V5 は欠番です。
 
 | # | 機能 | コード | ドキュメント | メディア |
 |---|---|---|---|---|
@@ -74,10 +74,9 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [動画](docs/media/v02_field_clamp.mp4) |
 | V3 | 拡張プロパティ | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [動画](docs/media/v02_field_clamp.mp4) |
 | V4 | null 条件付き代入 | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [動画](docs/media/v18_save.mp4) |
-| V5 | AI のルールファイルに C# 14 の使用を許可すると伝える | — | — | — |
 | V6 | .NET 10 の `PriorityQueue` | [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L15) | [API](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2) | [動画](docs/media/v06_astar_repath.mp4) |
 | V7 | Mono から CoreCLR へ | [BenchPanel.cs](Assets/Scripts/Runtime/Benchmark/BenchPanel.cs#L50-L51) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v07_bench.mp4) |
-| V8 | コードリロード、`[AutoStaticsCleanup]` | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v18_save.mp4) |
+| V8 | コードリロード、`[AutoStaticsCleanup]`（6.5） | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [属性](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html), [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v18_save.mp4) |
 | V9 | GameObject 上の ECS データコンポーネント | [HealthData.cs](Assets/Scripts/Runtime/Core/HealthData.cs#L6) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V10 | `GetComponentData` / `SetComponentData` | [EnemyHealth.cs](Assets/Scripts/Runtime/Enemies/EnemyHealth.cs#L31-L44) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v02_field_clamp.mp4) |
 | V11 | ECS + Burst スウォーム | [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v11_swarm.mp4) |
@@ -90,7 +89,7 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 | V18 | `System.Text.Json`、実行ごとに変わる `GetHashCode` | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) | [JSON](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide) | [動画](docs/media/v18_save.mp4) |
 | V19 | UI Toolkit の `box-shadow` | [Hud.uss](Assets/UI/Hud/Hud.uss#L31) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [画像](docs/media/hud_overview.png) |
 | V20 | ライト単位、カスケードブレンド | [LightingDemo.cs](Assets/Scripts/Runtime/Lighting/LightingDemo.cs#L40) | [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | [動画](docs/media/v20_lighting.mp4) |
-| V21 | C# 10〜13: `record`、`required`、コレクション式、プライマリコンストラクター | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
+| V21 | C# 11〜12: `required`、コレクション式、プライマリコンストラクター | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
 
 ## 機能の詳細
 
@@ -193,9 +192,9 @@ public static DamageTally operator +(DamageTally t, int amount) => new DamageTal
 public void operator +=(int amount) => Total += amount;
 ```
 
-`List<T>` と配列は `ReadOnlySpan<T>` に暗黙変換されるので、`ReadOnlySpan<Vector2Int>` への拡張はどちらにも使えます（[Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) を参照）。C# 9 では `.AsSpan()` を呼ぶか、手でインデックスする必要がありました。
+配列は拡張メンバーのレシーバーになるときも `ReadOnlySpan<T>` に変換されるようになり、`ReadOnlySpan<Vector2Int>` への拡張を配列から直接呼べます。C# 9 では先に `.AsSpan()` を呼ぶ必要がありました。`List<T>` にはこの変換がないため、このプロジェクトでは `CollectionsMarshal.AsSpan` を使っています（[Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) を参照）。
 
-#### V21: C# 10〜13
+#### V21: C# 11〜12
 
 コード: [SaveData.cs#L8-L18](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [SaveService.cs#L13](Assets/Scripts/Runtime/Save/SaveService.cs#L13), [GridPathfinder.cs#L9](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) · ドキュメント: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [records](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [required](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required), [コレクション式](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 
@@ -225,8 +224,10 @@ public class GridPathfinder
     private readonly bool[] _blocked;
     public GridPathfinder(int width, int height) { _width = width; _height = height; _blocked = new bool[width * height]; }
     private static readonly Vector2Int[] Directions = new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
-    private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 }
+
+// SaveService
+private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 ```
 
 ```csharp
@@ -236,6 +237,8 @@ public class GridPathfinder(int width, int height)
     private readonly bool[] _blocked = new bool[width * height];
     private static readonly Vector2Int[] Directions = [Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down];
 }
+
+// SaveService
 private readonly List<SaveSlot> _slots = [];
 ```
 
@@ -278,15 +281,15 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 コード: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · メディア: [Save 動画](docs/media/v18_save.mp4)の Save タブの行「Plain static / AutoStaticsCleanup」 · ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-コードリロードは複数の `AssemblyLoadContext` を使い、変更されたコードだけを再読み込みします。ドメインリロードを省くと、Play セッション間で static フィールドがリセットされませんが、これは Unity 6 の Fast Enter Play Mode でも同じでした。Unity 7 b2 には、それをリセットする `[AutoStaticsCleanup]`（クラスは `partial` である必要があります）があります。この属性のドキュメントは見つかりませんでした。b2 ではコンパイルでき、動くのでそのまま使っています。
+コードリロードは複数の `AssemblyLoadContext` を使い、変更されたコードだけを再読み込みします。ドメインリロードを省くと、Play セッション間で static フィールドがリセットされませんが、これは Unity 6 の Fast Enter Play Mode でも同じでした。[`[AutoStaticsCleanup]`](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html) を付けると自動でリセットされます（クラスは `partial` である必要があります）。Unity 6.5 のドキュメントから載っている属性なので、7 の新機能ではなく 6.0〜6.4 と比べた変更です。
 
 ```csharp
-// Before (Unity 6): 手動でリセット。例えば [RuntimeInitializeOnLoadMethod]
+// Before (Unity 6.0-6.4): 手動でリセット。例えば [RuntimeInitializeOnLoadMethod]
 public static class Stats { public static int Spawned; [RuntimeInitializeOnLoadMethod] static void Reset() => Spawned = 0; }
 ```
 
 ```csharp
-// After (Unity 7)
+// After (6.5 以降)
 [AutoStaticsCleanup]
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }
 ```
@@ -297,7 +300,7 @@ https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 コード: [SaveService.cs#L18](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) · ドキュメント: [System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter は obsolete](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide)
 
-`BinaryFormatter` は obsolete なので、セーブには `System.Text.Json` を使います。.NET では `string.GetHashCode()` がプロセスごとにランダム化されるため、保存したハッシュは実行のたびに変わります。Save タブは今回の実行のハッシュと前回の実行のハッシュを並べて表示します。プロジェクトは、保持が必要な ID のために安定したハッシュも書き出します。
+`BinaryFormatter` は obsolete なので、セーブには `System.Text.Json` を使います。.NET では `string.GetHashCode()` がプロセスごとにランダム化されるため、保存したハッシュはアプリやエディターを再起動すると変わります。同じエディターのセッションで Play を押し直すだけなら同じ値です。Save タブは今回の実行のハッシュと前回の実行のハッシュを並べて表示します。プロジェクトは、保持が必要な ID のために安定したハッシュも書き出します。
 
 ### GameObject 上の ECS データ
 
@@ -330,7 +333,7 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 コード: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-公平に比べるため、3 つのモードは一度に一つの点だけを変えています。GameObjects（エージェントごとにレンダラー一つ）、Instanced（普通の配列、メインスレッドのループ、GPU インスタンシング）、ECS（コンポーネントデータと Burst でコンパイルした並列 `IJobChunk`、同じインスタンシング）です。数値は[ベンチマーク](#ベンチマーク)にあります。
+3 つのモードは同じエージェントを別々の方法で動かします。GameObjects（エージェントごとにレンダラー、Transform、`Update()` が一つずつ）、Instanced（普通の配列、メインスレッドのループ、GPU インスタンシング）、ECS（コンポーネントデータと Burst でコンパイルした並列 `IJobChunk`、同じインスタンシング）です。数値は[ベンチマーク](#ベンチマーク)にあります。
 
 ### 2D
 
@@ -362,7 +365,7 @@ https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 コード: [GemDrop.cs#L92](Assets/Scripts/Runtime/Reward/GemDrop.cs#L92) · ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2), [7000.0.0a7](https://unity.com/releases/editor/alpha/7000.0.0a7)
 
-リリースノートによると、各ステップで残りの接触解決が終わった後にバウンスを処理するようになり、バウンスの精度が向上しました。ノートが説明しているのは低レベルの `PhysicsWorld` API です。このデモは通常の `Rigidbody2D` と `PhysicsMaterial2D` を使っており、同じ変更がそちらにも適用されるかは、ノートからは確認できませんでした。代わりにデモは測定値を示します。跳ね返りの高さを理想値 `e² × 落下高さ` で割った値は、作者のマシンで約 0.04 / 0.50 / 2.07 / 4.71 でした（理想値は 0 / 0.52 / 2.07 / 4.66）。低レベル API については[関連する実験](#関連する実験)を参照してください。
+リリースノートによると、各ステップで残りの接触解決が終わった後にバウンスを処理するようになり、バウンスの精度が向上しました。ノートが説明しているのは低レベルの `PhysicsWorld` API です。このデモは通常の `Rigidbody2D` と `PhysicsMaterial2D` を使っており、同じ変更がそちらにも適用されるかは、ノートからは確認できませんでした。代わりにデモは、測定した跳ね返りの高さを理想値 `e² × 落下高さ` と並べて示します。作者のマシンでは約 0.04 / 0.50 / 2.07 / 4.71 で、理想値は 0 / 0.52 / 2.07 / 4.66 です（ワールド単位）。低レベル API については[関連する実験](#関連する実験)を参照してください。
 
 #### V16: Device Simulator の CPU/GPU 使用率と Adaptive Performance
 
@@ -420,17 +423,13 @@ Built-in Render Pipeline のレンダリングパスは無効化され（b2 の�
 
 ![Local](docs/media/transform_local.png) ![World](docs/media/transform_world.png)
 
-*-45° 回転させたタレットを、Inspector でローカル値とワールド値で表示したもの（Step 14 の制作中に撮影したため、Turret コンポーネントはその後変わっています）。2026-12-19 撮影。* ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
+*-45° 回転させたタレットを、Inspector でローカル値とワールド値で表示したもの（以前のビルドで撮影したため、Turret コンポーネントはその後変わっています）。2026-12-19 撮影。* ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
 #### V14: Build Analysis の「Referenced By」
 
 ![Referenced By](docs/media/build_analysis_referenced_by.png)
 
 *コインのテクスチャがビルドに含まれる理由: ツリーが、それを参照する Material を示します。2026-12-19 撮影。* ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
-
-#### V5: 機能ではなくヒント
-
-AI コーディングアシスタントを使うなら、ルールファイルに C# 14 を使ってよいと書いておきましょう。書かないと C# 9 のままです。
 
 ## ベンチマーク
 
@@ -443,7 +442,9 @@ AI コーディングアシスタントを使うなら、ルールファイル�
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | 約 149 |
 
-20,000 体でのフレーム時間は、GameObjects が約 32 ms、Instanced が約 8.7 ms、ECS + Burst が約 6.7 ms で、空のシーンは約 6.5 ms です。差の大半は GPU インスタンシングから来ています。Burst とジョブは 20,000 体でさらに約 1.3 倍を上乗せし、5,000 体では誤差の範囲です。よく言われる「ECS は X 倍速い」よりずっと小さい値です。このデモの以前のバージョンは、三つの違いを一つの数字に混ぜていました。
+20,000 体でのフレーム時間は、GameObjects が約 32 ms、Instanced が約 8.7 ms、ECS + Burst が約 6.7 ms で、空のシーンは約 6.5 ms です。最も大きな差は GameObjects から Instanced に移るところで出ます。ここではエージェントごとのレンダラー、Transform、`Update()` 呼び出しが一度になくなるため、インスタンシングだけの効果は分かりません。Instanced と ECS は描画方法が同じです。Burst、並列ジョブ、ECS のデータ配置を合わせた効果は 20,000 体で約 1.3 倍、5,000 体では誤差の範囲です。
+
+![ECS + Burst モードの 20,000 体](docs/media/swarm_ecs_20000.png)
 
 **A\* ×1000**: 1,000 回あたり約 7.5〜8.8 ms、gen0 GC は 0 回、割り当ては 0 バイト。
 

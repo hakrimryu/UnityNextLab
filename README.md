@@ -39,7 +39,7 @@ Unity 7 is in beta (this project targets **7000.0.0b2**), so details can still c
 
 | Area | What changes | Sources |
 |---|---|---|
-| Language | C# 14 (Unity 6 was C# 9): `field`, extension members, null-conditional assignment, first-class `Span`, user-defined compound assignment, plus everything from C# 10 to 13 (`required`, collection expressions, primary constructors) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
+| Language | C# 14 (Unity 6 was C# 9): `field`, extension members, null-conditional assignment, first-class `Span`, user-defined compound assignment, plus everything from C# 10 to 13 (`required`, collection expressions, primary constructors). Only on platforms that support it; others stay on .NET Standard 2.1 and C# 9 | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | Runtime | Mono is replaced by CoreCLR with the .NET 10 base class library; code reload replaces domain reload | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
 | ECS | Data components live on GameObjects and can be read and written from MonoBehaviours | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced` (added in 6.5), 2D physics bounce resolved after contact solving | [reference](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
@@ -66,7 +66,7 @@ Each row maps one change to the place in the game where you can see it. "Compare
 
 ## Feature index
 
-Each demo video plays inline in its section; the Media column links to the file. Videos are screen captures at about 4.5 FPS, so the FPS shown inside them is not a benchmark (see [Benchmarks](#benchmarks)).
+Each demo video plays inline in its section; the Media column links to the file. Videos are screen captures at about 4.5 FPS, so the FPS shown inside them is not a benchmark (see [Benchmarks](#benchmarks)). The number V5 is not used.
 
 | # | Feature | Code | Docs | Media |
 |---|---|---|---|---|
@@ -74,10 +74,9 @@ Each demo video plays inline in its section; the Media column links to the file.
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [video](docs/media/v02_field_clamp.mp4) |
 | V3 | Extension property | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [video](docs/media/v02_field_clamp.mp4) |
 | V4 | Null-conditional assignment | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [video](docs/media/v18_save.mp4) |
-| V5 | Tell your AI rules file C# 14 is allowed | — | — | — |
 | V6 | .NET 10 `PriorityQueue` | [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L15) | [API](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2) | [video](docs/media/v06_astar_repath.mp4) |
 | V7 | Mono to CoreCLR | [BenchPanel.cs](Assets/Scripts/Runtime/Benchmark/BenchPanel.cs#L50-L51) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v07_bench.mp4) |
-| V8 | Code reload, `[AutoStaticsCleanup]` | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v18_save.mp4) |
+| V8 | Code reload, `[AutoStaticsCleanup]` (6.5) | [SpawnStats.cs](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) | [attribute](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html), [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v18_save.mp4) |
 | V9 | ECS data component on a GameObject | [HealthData.cs](Assets/Scripts/Runtime/Core/HealthData.cs#L6) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V10 | `GetComponentData` / `SetComponentData` | [EnemyHealth.cs](Assets/Scripts/Runtime/Enemies/EnemyHealth.cs#L31-L44) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v02_field_clamp.mp4) |
 | V11 | ECS + Burst swarm | [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v11_swarm.mp4) |
@@ -90,7 +89,7 @@ Each demo video plays inline in its section; the Media column links to the file.
 | V18 | `System.Text.Json`, randomized `GetHashCode` | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) | [JSON](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide) | [video](docs/media/v18_save.mp4) |
 | V19 | UI Toolkit `box-shadow` | [Hud.uss](Assets/UI/Hud/Hud.uss#L31) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [image](docs/media/hud_overview.png) |
 | V20 | Light units, cascade blend | [LightingDemo.cs](Assets/Scripts/Runtime/Lighting/LightingDemo.cs#L40) | [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | [video](docs/media/v20_lighting.mp4) |
-| V21 | C# 10-13: `record`, `required`, collection expressions, primary constructors | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
+| V21 | C# 11-12: `required`, collection expressions, primary constructors | [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [GridPathfinder.cs](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) | [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11) | — |
 
 ## Features in detail
 
@@ -193,9 +192,9 @@ public static DamageTally operator +(DamageTally t, int amount) => new DamageTal
 public void operator +=(int amount) => Total += amount;
 ```
 
-`List<T>` and arrays convert implicitly to `ReadOnlySpan<T>`, so an extension on `ReadOnlySpan<Vector2Int>` works on both (see [Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28)). In C# 9 you called `.AsSpan()` or indexed by hand.
+An array now converts to `ReadOnlySpan<T>` when it is the receiver of an extension, so an extension on `ReadOnlySpan<Vector2Int>` can be called on an array directly. In C# 9 you had to call `.AsSpan()` first. `List<T>` has no such conversion; this project goes through `CollectionsMarshal.AsSpan` (see [Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28)).
 
-#### V21: C# 10 to 13
+#### V21: C# 11 and 12
 
 Code: [SaveData.cs#L8-L18](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [SaveService.cs#L13](Assets/Scripts/Runtime/Save/SaveService.cs#L13), [GridPathfinder.cs#L9](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) · Docs: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [records](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [required](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required), [collection expressions](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 
@@ -225,8 +224,10 @@ public class GridPathfinder
     private readonly bool[] _blocked;
     public GridPathfinder(int width, int height) { _width = width; _height = height; _blocked = new bool[width * height]; }
     private static readonly Vector2Int[] Directions = new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
-    private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 }
+
+// SaveService
+private readonly List<SaveSlot> _slots = new List<SaveSlot>();
 ```
 
 ```csharp
@@ -236,6 +237,8 @@ public class GridPathfinder(int width, int height)
     private readonly bool[] _blocked = new bool[width * height];
     private static readonly Vector2Int[] Directions = [Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down];
 }
+
+// SaveService
 private readonly List<SaveSlot> _slots = [];
 ```
 
@@ -278,15 +281,15 @@ The Editor and desktop players run on CoreCLR with the .NET 10 base class librar
 
 Code: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · Media: the Save tab line "Plain static / AutoStaticsCleanup" in the [Save video](docs/media/v18_save.mp4) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-Code reload uses several `AssemblyLoadContext`s so only changed code reloads. Static fields are not reset between Play sessions when you skip the domain reload, which was already true with Fast Enter Play Mode in Unity 6. Unity 7 b2 provides `[AutoStaticsCleanup]` (the class must be `partial`) to reset them. I could not find a documentation page for this attribute; it is used here because it compiles and works in b2:
+Code reload uses several `AssemblyLoadContext`s so only changed code reloads. Static fields are not reset between Play sessions when you skip the domain reload, which was already true with Fast Enter Play Mode in Unity 6. [`[AutoStaticsCleanup]`](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Unity.Scripting.LifecycleManagement.AutoStaticsCleanupAttribute.html) resets them for you (the class must be `partial`). It is documented from Unity 6.5 on, so it is new compared with 6.0 to 6.4, not new in 7:
 
 ```csharp
-// Before (Unity 6): reset by hand, for example with [RuntimeInitializeOnLoadMethod]
+// Before (Unity 6.0-6.4): reset by hand, for example with [RuntimeInitializeOnLoadMethod]
 public static class Stats { public static int Spawned; [RuntimeInitializeOnLoadMethod] static void Reset() => Spawned = 0; }
 ```
 
 ```csharp
-// After (Unity 7)
+// After (6.5 and later)
 [AutoStaticsCleanup]
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }
 ```
@@ -297,7 +300,7 @@ https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 Code: [SaveService.cs#L18](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) · Docs: [System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter is obsolete](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide)
 
-`BinaryFormatter` is obsolete, so saves use `System.Text.Json`. `string.GetHashCode()` is randomized per process on .NET, so a stored hash differs on every run. The Save tab prints this run's hash next to the previous run's hash; the project also writes a stable hash for IDs you must keep.
+`BinaryFormatter` is obsolete, so saves use `System.Text.Json`. `string.GetHashCode()` is randomized per process on .NET, so a stored hash differs after the app or Editor restarts. Pressing Play again in the same Editor session keeps the same hash. The Save tab prints this run's hash next to the previous run's hash; the project also writes a stable hash for IDs you must keep.
 
 ### ECS data on GameObjects
 
@@ -330,7 +333,7 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 Code: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-The three modes differ in one thing at a time, so the comparison stays fair: GameObjects (one renderer per agent), Instanced (plain array, main-thread loop, GPU instancing), and ECS (component data and a Burst-compiled parallel `IJobChunk`, same instancing). Numbers are in [Benchmarks](#benchmarks).
+The three modes move the same agents in different ways: GameObjects (one renderer, one Transform and one `Update()` per agent), Instanced (plain array, main-thread loop, GPU instancing), and ECS (component data and a Burst-compiled parallel `IJobChunk`, same instancing). Numbers are in [Benchmarks](#benchmarks).
 
 ### 2D
 
@@ -362,7 +365,7 @@ https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 Code: [GemDrop.cs#L92](Assets/Scripts/Runtime/Reward/GemDrop.cs#L92) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2), [7000.0.0a7](https://unity.com/releases/editor/alpha/7000.0.0a7)
 
-The release notes say bouncing accuracy improved because bounce is now resolved after the rest of contact solving each step. The notes describe the low-level `PhysicsWorld` API. This demo uses the regular `Rigidbody2D` and `PhysicsMaterial2D`, and I did not confirm from the notes that the same change applies there. The demo shows measured values instead: rebound height divided by the ideal `e² × drop height` (about 0.04 / 0.50 / 2.07 / 4.71 against ideal 0 / 0.52 / 2.07 / 4.66 on the author's machine). See [Related experiment](#related-experiment) for the low-level API.
+The release notes say bouncing accuracy improved because bounce is now resolved after the rest of contact solving each step. The notes describe the low-level `PhysicsWorld` API. This demo uses the regular `Rigidbody2D` and `PhysicsMaterial2D`, and I did not confirm from the notes that the same change applies there. The demo shows the measured rebound height next to the ideal `e² × drop height`. On the author's machine it was about 0.04 / 0.50 / 2.07 / 4.71 against an ideal of 0 / 0.52 / 2.07 / 4.66, in world units. See [Related experiment](#related-experiment) for the low-level API.
 
 #### V16: Device Simulator CPU/GPU utilization and Adaptive Performance
 
@@ -420,17 +423,13 @@ Built-in Render Pipeline rendering paths are disabled (the b2 notes say they ren
 
 ![Local](docs/media/transform_local.png) ![World](docs/media/transform_world.png)
 
-*A turret rotated -45° in the Inspector, shown with local and with world values (taken while building Step 14, so the Turret component has since changed). Captured 2026-12-19.* Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
+*A turret rotated -45° in the Inspector, shown with local and with world values (an earlier build, so the Turret component has since changed). Captured 2026-12-19.* Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
 #### V14: Build Analysis "Referenced By"
 
 ![Referenced By](docs/media/build_analysis_referenced_by.png)
 
 *Why the coin texture is in the build: the tree shows the Material that references it. Captured 2026-12-19.* Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
-
-#### V5: A tip, not a feature
-
-If you use an AI coding assistant, tell its rules file that C# 14 is allowed. Otherwise it keeps writing C# 9.
 
 ## Benchmarks
 
@@ -443,7 +442,9 @@ All numbers are from one Windows PC, in the Unity Editor (not a player build), a
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | about 149 |
 
-At 20,000 agents the frame time is about 32 ms (GameObjects), 8.7 ms (Instanced) and 6.7 ms (ECS + Burst), against about 6.5 ms for the empty scene. Most of the gain comes from GPU instancing. Burst and jobs add roughly 1.3x on top at 20,000 and are within noise at 5,000. That is much smaller than the usual "ECS is X times faster" claims. An earlier version of this demo mixed three differences into one number.
+At 20,000 agents the frame time is about 32 ms (GameObjects), 8.7 ms (Instanced) and 6.7 ms (ECS + Burst), against about 6.5 ms for the empty scene. The big step is from GameObjects to Instanced, which removes per-agent renderers, Transforms and `Update()` calls all at once, so it does not show how much instancing alone gives. From Instanced to ECS the drawing stays the same; Burst, parallel jobs and the ECS data layout together give roughly 1.3x at 20,000 and stay within noise at 5,000.
+
+![20,000 agents in ECS + Burst mode](docs/media/swarm_ecs_20000.png)
 
 **A\* ×1000**: about 7.5 to 8.8 ms per 1,000 runs, 0 gen0 GCs, 0 bytes allocated.
 

@@ -28,7 +28,7 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="stat">
                         <ui:Label name="stat-leaked-value" class="stat-value" text="0" />
-                        <ui:Label class="stat-caption" text="LEAKED" />
+                        <ui:Label class="stat-caption" text="LEAK DMG" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -79,7 +79,7 @@
                     <ui:Button name="btn-cap" class="btn" text="Frame cap: 60" />
                 </ui:VisualElement>
                 <ui:Label name="swarm-info" class="line" text="" />
-                <ui:Label class="hint" text="Instanced vs GameObjects: per-object rendering cost. ECS vs Instanced shows Burst and jobs." />
+                <ui:Label class="hint" text="GameObjects pays per-object costs. Instanced and ECS draw the same way; ECS adds Burst and jobs." />
             </ui:VisualElement>
 
             <ui:VisualElement name="page-render" class="page">

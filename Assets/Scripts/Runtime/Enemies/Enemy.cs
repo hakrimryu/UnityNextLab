@@ -24,7 +24,7 @@ public class Enemy : MonoBehaviour
     // Reusable buffer for repath calculations.
     private readonly List<Vector2Int> _repathBuffer = new();
 
-    // The route as a span: arrays and lists convert to the ReadOnlySpan receiver of the extension block.
+    // The route as a span. A List<T> has no implicit span conversion, so CollectionsMarshal provides it.
     private ReadOnlySpan<Vector2Int> Cells => CollectionsMarshal.AsSpan(_route);
 
     public void Initialize(GridBoard board, IReadOnlyList<Vector2Int> path, BaseController target, int damage, Action<int> onArrived)
