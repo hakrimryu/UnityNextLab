@@ -27,11 +27,11 @@
 
 ## 이 프로젝트를 만든 이유
 
-릴리스 노트는 무엇이 바뀌었는지는 알려 주지만 실제로 도는 모습은 잘 보여 주지 않습니다. 이 저장소는 Unity 6와 7 사이의 주요 변경점을 작은 게임 하나에 모두 써서, 코드를 읽고 실행해 보고 예전 방식과 비교할 수 있게 했습니다.
+릴리스 노트는 무엇이 바뀌었는지는 알려 주지만 실제로 도는 모습은 잘 보여 주지 않습니다. 이 저장소는 Unity 6와 7 사이의 변경점 20개를 골라 작은 게임 하나에 담았습니다. 전체 목록은 아니지만 코드를 읽고 실행해 보며 예전 방식과 비교할 수 있습니다.
 
 Unity 6와 C# 9는 이미 안다고 보고, 각 절은 *달라진 점*만 다룹니다.
 
-프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로로 기지에 다가오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)입니다. 아래 기능은 따로 만든 예제 조각이 아니라 게임 안에서 실제로 쓰입니다.
+프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로로 기지에 다가오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)입니다. 아래 런타임 기능은 게임 안에서 실제로 쓰이고, 에디터 전용 기능은 같은 프로젝트에서 보여 줍니다.
 
 ## Unity 7에서 달라지는 것
 
@@ -41,9 +41,9 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 |---|---|---|
 | 언어 | C# 14(Unity 6는 C# 9): `field`, 확장 멤버, null 조건부 대입, 1급 `Span`, 사용자 정의 복합 대입, 그리고 C# 10~13 전체(`required`, 컬렉션 식, 주 생성자). 지원하는 플랫폼에서만 쓸 수 있고 나머지는 .NET Standard 2.1과 C# 9 그대로입니다 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | 런타임 | Mono가 CoreCLR(.NET 10 기본 클래스 라이브러리)로 교체, 도메인 리로드 대신 코드 리로드 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
-| ECS | 데이터 컴포넌트가 GameObject 위에 존재하고 MonoBehaviour에서 읽고 쓸 수 있음 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| ECS | Entities 런타임이 패키지가 아니라 엔진에 포함됨. 데이터 컴포넌트를 GameObject에 붙이고 MonoBehaviour에서 읽고 쓸 수 있음 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced`(6.5에서 추가), 2D 물리 바운스를 접촉 계산 이후에 처리 | [레퍼런스](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
-| 렌더링 | Built-in Render Pipeline deprecated, URP 물리 광원 단위, Lambertian 1/PI 정규화, 그림자 캐스케이드 블렌드 | [전략 문서](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| 렌더링 | Built-in Render Pipeline으로는 더 이상 렌더링되지 않음(6.5부터 deprecated), URP 물리 광원 단위, Lambertian 1/PI 정규화, 그림자 캐스케이드 블렌드 | [전략 문서](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | UI | UI Toolkit `box-shadow` | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 에디터 | Transform 월드/로컬 전환, Build Analysis "Referenced By", Device Simulator CPU/GPU 사용률 | [b2 릴리스 노트](https://unity.com/releases/editor/beta/7000.0.0b2) |
 
@@ -70,7 +70,7 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 
 | # | 기능 | 코드 | 문서 | 미디어 |
 |---|---|---|---|---|
-| V1 | Built-in RP deprecated, URP / 2D Renderer만 사용 | URP 에셋(스크립트 없음) | [전략](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
+| V1 | Built-in RP 렌더링 중단, URP / 2D Renderer만 사용 | URP 에셋(스크립트 없음) | [전략](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [영상](docs/media/v02_field_clamp.mp4) |
 | V3 | 확장 속성 | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [영상](docs/media/v02_field_clamp.mp4) |
 | V4 | null 조건부 대입 | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [영상](docs/media/v18_save.mp4) |
@@ -333,6 +333,8 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 코드: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
+ECS와 Burst 자체는 새 기능이 아니라 Unity 6에서도 패키지로 쓸 수 있었습니다. 달라진 점은 Entities 런타임이 엔진에 들어왔다는 것이고, 그래서 이 프로젝트의 매니페스트에는 Entities 패키지가 없습니다.
+
 세 모드는 같은 에이전트를 서로 다른 방식으로 움직입니다. GameObjects(에이전트마다 렌더러, Transform, `Update()` 하나씩), Instanced(일반 배열, 메인 스레드 루프, GPU 인스턴싱), ECS(컴포넌트 데이터와 Burst로 컴파일한 병렬 `IJobChunk`, 같은 인스턴싱)입니다. 수치는 [벤치마크](#벤치마크)에 있습니다.
 
 ### 2D
@@ -419,7 +421,7 @@ Lit 셰이더가 Lambertian 1/PI 정규화를 적용해, 점 광원이 더 이�
 
 #### V1: URP만 사용
 
-Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 따르면 검은 화면), 프로젝트가 아직 사용하고 있으면 배너가 나타납니다. Unity의 전략 문서는 Built-in이 deprecated이며 제거 버전은 정해지지 않았다고 합니다. HDRP는 제거를 알리는 공식 발표를 찾지 못했습니다. 이 프로젝트는 하나의 URP 에셋에 Universal과 2D Renderer를 모두 등록해 URP를 씁니다. 문서: [렌더 파이프라인 전략](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2).
+Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 따르면 검은 화면), 프로젝트가 아직 사용하고 있으면 배너가 나타납니다. Unity의 전략 문서에 따르면 deprecated 절차는 6.5에서 시작됐고 제거 버전은 정해지지 않았습니다. 같은 문서는 HDRP를 새 기능 계획 없이 유지 보수한다고 설명합니다. 이 프로젝트는 하나의 URP 에셋에 Universal과 2D Renderer를 모두 등록해 URP를 씁니다. 문서: [렌더 파이프라인 전략](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2).
 
 ### 에디터
 

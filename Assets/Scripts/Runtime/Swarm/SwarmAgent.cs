@@ -5,8 +5,8 @@ namespace UnityNextLab.Swarm;
 
 // ECS component data for a single swarm particle.
 // Both GameObject and ECS modes use the same position formula via SwarmMath.
-// Unity 6 (C# 9): In Unity 6 this data would have to live in MonoBehaviour fields
-// because unmanaged IComponentData with generic queries was not available.
+// Unity 6 could do the same with the separate Entities package.
+// In Unity 7 the Entities runtime ships inside the engine, so no package is needed.
 public struct SwarmAgent : IComponentData
 {
     public float BaseX;

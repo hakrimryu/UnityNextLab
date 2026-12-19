@@ -27,11 +27,11 @@ Written 2026-12-19. All media captured 2026-12-19 on Unity 7000.0.0b2, Editor Pl
 
 ## Why this project
 
-Release notes tell you what changed but rarely show it running. This repository uses each notable change between Unity 6 and Unity 7 in one small playable project. You can read the code, watch it run, and compare it with the old way.
+Release notes tell you what changed but rarely show it running. This repository takes 20 changes between Unity 6 and Unity 7 and puts them into one small playable project. It is a selection, not a complete list. You can read the code, watch it run, and compare it with the old way.
 
 It assumes you already know Unity 6 and C# 9, so each section covers only what is *different*.
 
-The project is a 3D URP "Grid Defense" mini game (enemies walk an A* path to your base while a turret shoots them) plus one 2D Renderer "reward" scene (coins and gems). Every feature below is used by the game itself, not written as a standalone snippet.
+The project is a 3D URP "Grid Defense" mini game (enemies walk an A* path to your base while a turret shoots them) plus one 2D Renderer "reward" scene (coins and gems). The runtime features below are used by the game itself; the Editor-only ones are shown on the same project.
 
 ## What changes in Unity 7
 
@@ -41,9 +41,9 @@ Unity 7 is in beta (this project targets **7000.0.0b2**), so details can still c
 |---|---|---|
 | Language | C# 14 (Unity 6 was C# 9): `field`, extension members, null-conditional assignment, first-class `Span`, user-defined compound assignment, plus everything from C# 10 to 13 (`required`, collection expressions, primary constructors). Only on platforms that support it; others stay on .NET Standard 2.1 and C# 9 | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | Runtime | Mono is replaced by CoreCLR with the .NET 10 base class library; code reload replaces domain reload | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
-| ECS | Data components live on GameObjects and can be read and written from MonoBehaviours | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| ECS | The Entities runtime ships inside the engine instead of a package; data components can sit on GameObjects and be read and written from MonoBehaviours | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced` (added in 6.5), 2D physics bounce resolved after contact solving | [reference](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
-| Rendering | Built-in Render Pipeline deprecated; URP physical light units, Lambertian 1/PI normalization, shadow cascade blend | [strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| Rendering | Built-in Render Pipeline no longer renders (deprecated since 6.5); URP physical light units, Lambertian 1/PI normalization, shadow cascade blend | [strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | UI | UI Toolkit `box-shadow` | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | Editor | Transform world/local toggle, Build Analysis "Referenced By", Device Simulator CPU/GPU utilization | [b2 release notes](https://unity.com/releases/editor/beta/7000.0.0b2) |
 
@@ -70,7 +70,7 @@ Each demo video plays inline in its section; the Media column links to the file.
 
 | # | Feature | Code | Docs | Media |
 |---|---|---|---|---|
-| V1 | Built-in RP deprecated, URP / 2D Renderer only | URP asset (no script) | [strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
+| V1 | Built-in RP no longer renders, URP / 2D Renderer only | URP asset (no script) | [strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [video](docs/media/v02_field_clamp.mp4) |
 | V3 | Extension property | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [video](docs/media/v02_field_clamp.mp4) |
 | V4 | Null-conditional assignment | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [video](docs/media/v18_save.mp4) |
@@ -333,6 +333,8 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 Code: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
+ECS and Burst are not new in themselves: Unity 6 had them as packages. What changed is that the Entities runtime now ships in the engine, so this project has no Entities package in its manifest.
+
 The three modes move the same agents in different ways: GameObjects (one renderer, one Transform and one `Update()` per agent), Instanced (plain array, main-thread loop, GPU instancing), and ECS (component data and a Burst-compiled parallel `IJobChunk`, same instancing). Numbers are in [Benchmarks](#benchmarks).
 
 ### 2D
@@ -419,7 +421,7 @@ Lit shaders now apply the Lambertian 1/PI normalization, so punctual lights no l
 
 #### V1: URP only
 
-Built-in Render Pipeline rendering paths are disabled (the b2 notes say they render black) and a banner appears if a project still uses them. Unity's strategy page says Built-in is deprecated with no removal version decided. HDRP: I found no official statement of removal. This project uses URP with both a Universal and a 2D Renderer registered in one URP asset. Docs: [render pipelines strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2).
+Built-in Render Pipeline rendering paths are disabled (the b2 notes say they render black) and a banner appears if a project still uses them. Unity's strategy page says the deprecation started in 6.5 and that no removal version is decided. The same page says HDRP stays in maintenance with no new features planned. This project uses URP with both a Universal and a 2D Renderer registered in one URP asset. Docs: [render pipelines strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2).
 
 ### Editor
 

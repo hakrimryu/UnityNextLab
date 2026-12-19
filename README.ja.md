@@ -27,11 +27,11 @@
 
 ## このプロジェクトの目的
 
-リリースノートは何が変わったかを教えてくれますが、実際に動く様子はあまり見せてくれません。このリポジトリでは、Unity 6 から 7 への主要な変更を小さなゲーム一つの中で使っています。コードを読み、動かし、従来の書き方と比べられます。
+リリースノートは何が変わったかを教えてくれますが、実際に動く様子はあまり見せてくれません。このリポジトリでは、Unity 6 から 7 への変更を 20 個選び、小さなゲーム一つにまとめました。すべての変更を網羅したものではありませんが、コードを読み、動かし、従来の書き方と比べられます。
 
 Unity 6 と C# 9 は知っている前提なので、各セクションは *違い* だけを扱います。
 
-プロジェクトは 3D URP の「グリッドディフェンス」ミニゲーム（敵が A* の経路で拠点に迫り、タレットが撃ちます）と、2D Renderer の「報酬」シーン一つ（コインと宝石）です。以下の機能は単独のサンプルではなく、ゲームの中で実際に使っています。
+プロジェクトは 3D URP の「グリッドディフェンス」ミニゲーム（敵が A* の経路で拠点に迫り、タレットが撃ちます）と、2D Renderer の「報酬」シーン一つ（コインと宝石）です。以下のランタイム機能はゲームの中で実際に使い、エディター専用の機能は同じプロジェクト上で示しています。
 
 ## Unity 7 での変更点
 
@@ -41,9 +41,9 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 |---|---|---|
 | 言語 | C# 14（Unity 6 は C# 9）: `field`、拡張メンバー、null 条件付き代入、ファーストクラスの `Span`、ユーザー定義の複合代入、さらに C# 10〜13 のすべて（`required`、コレクション式、プライマリコンストラクター）。対応プラットフォームのみで、それ以外は .NET Standard 2.1 と C# 9 のままです | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2), [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14), [13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13), [12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [10](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-10) |
 | ランタイム | Mono が .NET 10 の基本クラスライブラリを持つ CoreCLR に置き換わり、ドメインリロードの代わりにコードリロード | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) |
-| ECS | データコンポーネントを GameObject 上に置き、MonoBehaviour から読み書きできる | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| ECS | Entities ランタイムがパッケージではなくエンジンに同梱。データコンポーネントを GameObject 上に置き、MonoBehaviour から読み書きできる | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | 2D | `Graphics.RenderSpriteInstanced`（6.5 で追加）、2D 物理のバウンスを接触解決の後で処理 | [リファレンス](https://docs.unity3d.com/ScriptReference/Graphics.RenderSpriteInstanced.html), [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
-| レンダリング | Built-in Render Pipeline の非推奨化、URP の物理ライト単位、Lambertian 1/PI 正規化、シャドウカスケードブレンド | [戦略ページ](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
+| レンダリング | Built-in Render Pipeline では描画されなくなった（6.5 から非推奨）、URP の物理ライト単位、Lambertian 1/PI 正規化、シャドウカスケードブレンド | [戦略ページ](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | UI | UI Toolkit の `box-shadow` | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
 | エディター | Transform のワールド/ローカル切り替え、Build Analysis の「Referenced By」、Device Simulator の CPU/GPU 使用率 | [b2 リリースノート](https://unity.com/releases/editor/beta/7000.0.0b2) |
 
@@ -70,7 +70,7 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 
 | # | 機能 | コード | ドキュメント | メディア |
 |---|---|---|---|---|
-| V1 | Built-in RP の非推奨化、URP / 2D Renderer のみ | URP アセット（スクリプトなし） | [戦略](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
+| V1 | Built-in RP の描画停止、URP / 2D Renderer のみ | URP アセット（スクリプトなし） | [戦略](https://unity.com/topics/render-pipelines-strategy-for-2026), [b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2) | — |
 | V2 | C# 14 `field` | [PlayerState.cs](Assets/Scripts/Runtime/Core/PlayerState.cs#L17) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field) | [動画](docs/media/v02_field_clamp.mp4) |
 | V3 | 拡張プロパティ | [PlayerStateExtensions.cs](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [動画](docs/media/v02_field_clamp.mp4) |
 | V4 | null 条件付き代入 | [SaveService.cs](Assets/Scripts/Runtime/Save/SaveService.cs#L88) | [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) | [動画](docs/media/v18_save.mp4) |
@@ -333,6 +333,8 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 コード: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · ドキュメント: [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)
 
+ECS と Burst 自体は新機能ではなく、Unity 6 でもパッケージとして使えました。変わったのは Entities ランタイムがエンジンに同梱された点で、このプロジェクトのマニフェストに Entities パッケージはありません。
+
 3 つのモードは同じエージェントを別々の方法で動かします。GameObjects（エージェントごとにレンダラー、Transform、`Update()` が一つずつ）、Instanced（普通の配列、メインスレッドのループ、GPU インスタンシング）、ECS（コンポーネントデータと Burst でコンパイルした並列 `IJobChunk`、同じインスタンシング）です。数値は[ベンチマーク](#ベンチマーク)にあります。
 
 ### 2D
@@ -419,7 +421,7 @@ Lit シェーダーが Lambertian 1/PI 正規化を適用するようになり�
 
 #### V1: URP のみ
 
-Built-in Render Pipeline のレンダリングパスは無効化され（b2 のノートでは黒く描画されるとされています）、プロジェクトがまだ使っている場合はバナーが表示されます。Unity の戦略ページでは、Built-in は非推奨で、削除バージョンは決まっていないとされています。HDRP については、削除を述べた公式の情報は見つかりませんでした。このプロジェクトは、一つの URP アセットに Universal と 2D の両 Renderer を登録して URP を使います。ドキュメント: [レンダーパイプライン戦略](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)。
+Built-in Render Pipeline のレンダリングパスは無効化され（b2 のノートでは黒く描画されるとされています）、プロジェクトがまだ使っている場合はバナーが表示されます。Unity の戦略ページによると、非推奨化は 6.5 で始まり、削除バージョンは決まっていません。同じページでは、HDRP は新機能の予定なしで保守を続けるとされています。このプロジェクトは、一つの URP アセットに Universal と 2D の両 Renderer を登録して URP を使います。ドキュメント: [レンダーパイプライン戦略](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 ノート](https://unity.com/releases/editor/beta/7000.0.0b2)。
 
 ### エディター
 

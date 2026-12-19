@@ -1,4 +1,4 @@
-// Unity 6 (C# 9): every coin needed a GameObject with a SpriteRenderer.
+// Unity 6.0-6.4: sprites like these were normally drawn with one SpriteRenderer GameObject each.
 using UnityEngine;
 using UnityEngine.Rendering;
 
