@@ -68,6 +68,13 @@ public class Enemy : MonoBehaviour
         }
 
         var goal = _cells.WorldPoint(_index, Height);
+
+        // Face the travel direction (the model's front is +Z); turn smoothly at corners.
+        var dir = goal - transform.position;
+        dir.y = 0f;
+        if (dir.sqrMagnitude > 0.0001f)
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(dir), 720f * Time.deltaTime);
+
         transform.position = Vector3.MoveTowards(transform.position, goal, _speed * Time.deltaTime);
 
         if (transform.position.SqrDistanceXZ(goal) < 0.0001f)

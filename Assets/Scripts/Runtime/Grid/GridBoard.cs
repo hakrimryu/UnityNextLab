@@ -74,10 +74,12 @@ public class GridBoard : MonoBehaviour
             for (int z = 0; z < Size; z++)
             {
                 var idx = x * Size + z;
-                if (_pathfinder.IsBlocked(x, z))
-                    _tiles[idx].sharedMaterial = _obstacleMaterial;
-                else
-                    _tiles[idx].sharedMaterial = _groundMaterial;
+                var blocked = _pathfinder.IsBlocked(x, z);
+                _tiles[idx].sharedMaterial = blocked ? _obstacleMaterial : _groundMaterial;
+
+                // Raised wall block on top of blocked cells (child object named "Wall").
+                var wall = _tiles[idx].transform.Find("Wall");
+                if (wall != null) wall.gameObject.SetActive(blocked);
             }
         }
 
