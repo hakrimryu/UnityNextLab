@@ -12,4 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Reward2D.unity
     guid: c55abb1774e5a8944bb62869ded5b2e6
   m_configObjects:
+    com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: a6860e5e0b8fa004a80755fe804f98fd, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: a3b66d6d1c19ebf43a198d4506bdfca7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
