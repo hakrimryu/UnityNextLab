@@ -2,7 +2,7 @@
 
 # UnityNextLab
 
-**What changed in Unity 7 (7000.0.0b2) compared with Unity 6 and C# 9 — shown as a small game you can run.**
+**What changed in Unity 7 (7000.0.0b2) compared with Unity 6 and C# 9, shown in a small game you can run.**
 
 ![Unity 7000.0.0b2](https://img.shields.io/badge/Unity-7000.0.0b2-black?logo=unity) ![C# 14](https://img.shields.io/badge/C%23-14-239120) ![.NET 10 CoreCLR](https://img.shields.io/badge/.NET-10%20CoreCLR-512BD4) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -27,15 +27,15 @@ Written 2026-12-19. All media captured 2026-12-19 on Unity 7000.0.0b2, Editor Pl
 
 ## Why this project
 
-Release notes list changes; they rarely show them running. This repository takes each notable change between Unity 6 and Unity 7 and uses it in one small, playable project, so you can read the code, watch it work, and see what the old way looked like.
+Release notes tell you what changed but rarely show it running. This repository uses each notable change between Unity 6 and Unity 7 in one small playable project. You can read the code, watch it run, and compare it with the old way.
 
-It assumes you already know Unity 6 and C# 9. Nothing here explains what a `MonoBehaviour` is. Every section only covers what is *different*.
+It assumes you already know Unity 6 and C# 9, so each section covers only what is *different*.
 
-The project is a 3D URP "Grid Defense" mini game (enemies walk an A* path to your base while a turret shoots them) plus one 2D Renderer "reward" scene (coins and gems). Each feature below is a real part of that game, not an isolated snippet.
+The project is a 3D URP "Grid Defense" mini game (enemies walk an A* path to your base while a turret shoots them) plus one 2D Renderer "reward" scene (coins and gems). Every feature below is used by the game itself, not written as a standalone snippet.
 
 ## What changes in Unity 7
 
-Unity 7 is in beta (this project targets **7000.0.0b2**), so details can still change. Grouped by area, the changes this project covers:
+Unity 7 is in beta (this project targets **7000.0.0b2**), so details can still change. The changes this project covers, grouped by area:
 
 | Area | What changes | Sources |
 |---|---|---|
@@ -98,7 +98,7 @@ The "Before" snippets show how the same thing is written in Unity 6 with C# 9. T
 
 ### Language: C# 14 and later
 
-#### V2 — `field` keyword
+#### V2: `field` keyword
 
 https://github.com/user-attachments/assets/20ce1ac6-1298-44af-8a80-8a0ce38b5fbc
 
@@ -121,9 +121,9 @@ public int Hp
 public int Hp { get; set => field = Math.Clamp(value, MinHp, MaxHp); } = MaxHp;
 ```
 
-An auto-property can now run logic in one accessor without declaring the field by hand.
+An auto-property accessor can now hold logic without a hand-declared field.
 
-#### V3 — Extension properties
+#### V3: Extension properties
 
 Code: [PlayerStateExtensions.cs#L7-L10](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) · Docs: [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) · Media: same video as V2 (the base turns gray at 0 HP).
 
@@ -142,7 +142,7 @@ extension(PlayerState state)
 // usage: state.IsKnockedOut
 ```
 
-#### V4 — Null-conditional assignment
+#### V4: Null-conditional assignment
 
 https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
@@ -160,7 +160,7 @@ if (slot != null) slot.SavedHp = hp;
 slot?.SavedHp = hp;
 ```
 
-#### V17 — Spans, extension static members, user-defined compound assignment
+#### V17: Spans, extension static members, user-defined compound assignment
 
 Code: [GridExtensions.cs#L9-L31](Assets/Scripts/Runtime/Core/GridExtensions.cs#L9-L31), [DamageTally.cs#L9](Assets/Scripts/Runtime/Core/DamageTally.cs#L9), [Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) · Docs: [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14)
 
@@ -195,7 +195,7 @@ public void operator +=(int amount) => Total += amount;
 
 `List<T>` and arrays convert implicitly to `ReadOnlySpan<T>`, so an extension on `ReadOnlySpan<Vector2Int>` works on both (see [Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28)). In C# 9 you called `.AsSpan()` or indexed by hand.
 
-#### V21 — C# 10 to 13
+#### V21: C# 10 to 13
 
 Code: [SaveData.cs#L8-L18](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [SaveService.cs#L13](Assets/Scripts/Runtime/Save/SaveService.cs#L13), [GridPathfinder.cs#L9](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) · Docs: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [records](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [required](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required), [collection expressions](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 
@@ -241,7 +241,7 @@ private readonly List<SaveSlot> _slots = [];
 
 ### Runtime: .NET 10 and CoreCLR
 
-#### V6 — `PriorityQueue` in the A* search
+#### V6: `PriorityQueue` in the A* search
 
 https://github.com/user-attachments/assets/fa4ca5ea-70d3-48fc-936a-9470b87bdc9f
 
@@ -264,7 +264,7 @@ _open.Enqueue(startIdx, Heuristic(start, goal));
 var current = _open.Dequeue();
 ```
 
-#### V7 — Mono to CoreCLR
+#### V7: Mono to CoreCLR
 
 https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
@@ -272,9 +272,9 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 Code: [BenchPanel.cs#L50-L51](Assets/Scripts/Runtime/Benchmark/BenchPanel.cs#L50-L51) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview)
 
-The Editor and desktop players run on CoreCLR with the .NET 10 base class library instead of Mono. The panel reads `GC.CollectionCount(0)` and `GC.GetAllocatedBytesForCurrentThread()` around 1,000 A* runs. On the author's machine in the Editor it reported about 7.5 to 8.8 ms per 1,000 runs, 0 gen0 collections and 0 bytes allocated (the search reuses its buffers). Treat these as one machine's numbers, not a Mono-versus-CoreCLR comparison; Unity 6 was not run for this project.
+The Editor and desktop players run on CoreCLR with the .NET 10 base class library instead of Mono. The panel reads `GC.CollectionCount(0)` and `GC.GetAllocatedBytesForCurrentThread()` around 1,000 A* runs. On the author's machine in the Editor it reported about 7.5 to 8.8 ms per 1,000 runs, 0 gen0 collections and 0 bytes allocated (the search reuses its buffers). These are numbers from one machine, not a Mono versus CoreCLR comparison. I did not run Unity 6 for this project.
 
-#### V8 — Code reload and `[AutoStaticsCleanup]`
+#### V8: Code reload and `[AutoStaticsCleanup]`
 
 Code: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · Media: the Save tab line "Plain static / AutoStaticsCleanup" in the [Save video](docs/media/v18_save.mp4) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
@@ -291,7 +291,7 @@ public static class Stats { public static int Spawned; [RuntimeInitializeOnLoadM
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }
 ```
 
-#### V18 — `System.Text.Json` saves and randomized string hashes
+#### V18: `System.Text.Json` saves and randomized string hashes
 
 https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
@@ -301,7 +301,7 @@ Code: [SaveService.cs#L18](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [Sav
 
 ### ECS data on GameObjects
 
-#### V9 and V10 — Data components and `GetComponentData` / `SetComponentData`
+#### V9 and V10: Data components and `GetComponentData` / `SetComponentData`
 
 Code: [HealthData.cs#L6](Assets/Scripts/Runtime/Core/HealthData.cs#L6), [EnemyHealth.cs#L31-L44](Assets/Scripts/Runtime/Enemies/EnemyHealth.cs#L31-L44), [Turret.cs#L50](Assets/Scripts/Runtime/Turrets/Turret.cs#L50) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) · Media: enemy color follows its HP in the [HP video](docs/media/v02_field_clamp.mp4)
 
@@ -320,9 +320,9 @@ data.Current -= amount;
 gameObject.SetComponentData(data);
 ```
 
-The turret reads the same component from another object (`e.gameObject.GetComponentData<HealthData>()`), so game code and ECS queries share one source of truth.
+The turret reads the same component from another object (`e.gameObject.GetComponentData<HealthData>()`), so game code and ECS queries read the same data.
 
-#### V11 — ECS + Burst swarm
+#### V11: ECS + Burst swarm
 
 https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
@@ -330,11 +330,11 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 Code: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-The three modes change one thing at a time so the comparison is fair: GameObjects (one renderer per agent), Instanced (plain array, main-thread loop, GPU instancing), and ECS (component data and a Burst-compiled parallel `IJobChunk`, same instancing). Numbers are in [Benchmarks](#benchmarks).
+The three modes differ in one thing at a time, so the comparison stays fair: GameObjects (one renderer per agent), Instanced (plain array, main-thread loop, GPU instancing), and ECS (component data and a Burst-compiled parallel `IJobChunk`, same instancing). Numbers are in [Benchmarks](#benchmarks).
 
 ### 2D
 
-#### V12 — `RenderSpriteInstanced`
+#### V12: `RenderSpriteInstanced`
 
 https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
@@ -354,7 +354,7 @@ var coin = new GameObject("Coin").AddComponent<SpriteRenderer>(); coin.sprite = 
 Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 ```
 
-#### V15 — 2D physics bounce
+#### V15: 2D physics bounce
 
 https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
@@ -362,9 +362,9 @@ https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 Code: [GemDrop.cs#L92](Assets/Scripts/Runtime/Reward/GemDrop.cs#L92) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2), [7000.0.0a7](https://unity.com/releases/editor/alpha/7000.0.0a7)
 
-The release notes say bouncing accuracy improved because bounce is now resolved after the rest of contact solving each step. The notes describe the low-level `PhysicsWorld` API. This demo uses the regular `Rigidbody2D` and `PhysicsMaterial2D`, and I did not confirm from the notes that the same change applies there. What the demo shows is measured: rebound height divided by the ideal `e² × drop height` (about 0.04 / 0.50 / 2.07 / 4.71 against ideal 0 / 0.52 / 2.07 / 4.66 on the author's machine). See [Related experiment](#related-experiment) for the low-level API.
+The release notes say bouncing accuracy improved because bounce is now resolved after the rest of contact solving each step. The notes describe the low-level `PhysicsWorld` API. This demo uses the regular `Rigidbody2D` and `PhysicsMaterial2D`, and I did not confirm from the notes that the same change applies there. The demo shows measured values instead: rebound height divided by the ideal `e² × drop height` (about 0.04 / 0.50 / 2.07 / 4.71 against ideal 0 / 0.52 / 2.07 / 4.66 on the author's machine). See [Related experiment](#related-experiment) for the low-level API.
 
-#### V16 — Device Simulator CPU/GPU utilization and Adaptive Performance
+#### V16: Device Simulator CPU/GPU utilization and Adaptive Performance
 
 https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
@@ -376,7 +376,7 @@ Adaptive Performance ships as an engine module here (`com.unity.modules.adaptive
 
 ### Rendering and UI
 
-#### V19 — UI Toolkit `box-shadow`
+#### V19: UI Toolkit `box-shadow`
 
 Code: [Hud.uss#L31](Assets/UI/Hud/Hud.uss#L31) · Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2) · Media: [HUD image](docs/media/hud_overview.png)
 
@@ -389,7 +389,7 @@ Code: [Hud.uss#L31](Assets/UI/Hud/Hud.uss#L31) · Docs: [7000.0.0b2 notes](https
 .card { box-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.55); }
 ```
 
-#### V20 — Physical light units and cascade blend
+#### V20: Physical light units and cascade blend
 
 https://github.com/user-attachments/assets/638e5171-2ddb-43d6-8e08-63681e541a62
 
@@ -410,25 +410,25 @@ lamp.intensity = 3000f;
 
 Lit shaders now apply the Lambertian 1/PI normalization, so punctual lights no longer render PI times brighter; the Render Pipeline Converters include an "Off-by-Pi" tool for old content. URP also gains cascade blend borders on the URP asset. The difference between blend on and off is subtle: [comparison image](docs/media/cascade_blend_diff.png).
 
-#### V1 — URP only
+#### V1: URP only
 
 Built-in Render Pipeline rendering paths are disabled (the b2 notes say they render black) and a banner appears if a project still uses them. Unity's strategy page says Built-in is deprecated with no removal version decided. HDRP: I found no official statement of removal. This project uses URP with both a Universal and a 2D Renderer registered in one URP asset. Docs: [render pipelines strategy](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2).
 
 ### Editor
 
-#### V13 — Transform world / local toggle
+#### V13: Transform world / local toggle
 
 ![Local](docs/media/transform_local.png) ![World](docs/media/transform_world.png)
 
 *A turret rotated -45° in the Inspector, shown with local and with world values (taken while building Step 14, so the Turret component has since changed). Captured 2026-12-19.* Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-#### V14 — Build Analysis "Referenced By"
+#### V14: Build Analysis "Referenced By"
 
 ![Referenced By](docs/media/build_analysis_referenced_by.png)
 
 *Why the coin texture is in the build: the tree shows the Material that references it. Captured 2026-12-19.* Docs: [7000.0.0b2 notes](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-#### V5 — A tip, not a feature
+#### V5: A tip, not a feature
 
 If you use an AI coding assistant, tell its rules file that C# 14 is allowed. Otherwise it keeps writing C# 9.
 
@@ -436,16 +436,16 @@ If you use an AI coding assistant, tell its rules file that C# 14 is allowed. Ot
 
 All numbers are from one Windows PC, in the Unity Editor (not a player build), at 1920x1080. The Editor baseline moves by about ±10%, so only differences bigger than that mean something. Re-run them on your hardware.
 
-**Swarm** — Performance tab: press `Uncapped` first, then pick a mode and an agent count. The project defaults to a 60 FPS cap, and the Game view has its own VSync toggle; `Uncapped` turns off all of them. FPS read after six seconds per mode.
+**Swarm**: Performance tab: press `Uncapped` first, then pick a mode and an agent count. The project defaults to a 60 FPS cap, and the Game view has its own VSync toggle; `Uncapped` turns off all of them. FPS read after six seconds per mode.
 
 | Agents | Off (baseline) | GameObjects | Instanced | ECS + Burst |
 |---|---|---|---|---|
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | about 149 |
 
-At 20,000 agents the frame time is about 32 ms (GameObjects), 8.7 ms (Instanced) and 6.7 ms (ECS + Burst), against about 6.5 ms for the empty scene. Most of the gain comes from GPU instancing. Burst and jobs add roughly 1.3x on top at 20,000 and are within noise at 5,000. This is smaller than "ECS is X times faster" claims; the earlier version of this demo mixed three differences into one number.
+At 20,000 agents the frame time is about 32 ms (GameObjects), 8.7 ms (Instanced) and 6.7 ms (ECS + Burst), against about 6.5 ms for the empty scene. Most of the gain comes from GPU instancing. Burst and jobs add roughly 1.3x on top at 20,000 and are within noise at 5,000. That is much smaller than the usual "ECS is X times faster" claims. An earlier version of this demo mixed three differences into one number.
 
-**A\* ×1000** — about 7.5 to 8.8 ms per 1,000 runs, 0 gen0 GCs, 0 bytes allocated.
+**A\* ×1000**: about 7.5 to 8.8 ms per 1,000 runs, 0 gen0 GCs, 0 bytes allocated.
 
 ## Getting started
 
@@ -468,7 +468,7 @@ At 20,000 agents the frame time is about 32 ms (GameObjects), 8.7 ms (Instanced)
 
 ## Related experiment
 
-[Unity-PhysicsCore2D-Comparison](https://github.com/hakrimryu/Unity-PhysicsCore2D-Comparison) builds the same large 2D battle twice, once on the legacy `Physics2D` and once on the new low-level `Unity.U2D.Physics` (PhysicsCore2D, based on Box2D v3), and measures both in the Editor with up to 5,000 units. It was made on Unity 6.5 and is a good companion to V15.
+[Unity-PhysicsCore2D-Comparison](https://github.com/hakrimryu/Unity-PhysicsCore2D-Comparison) builds the same large 2D battle twice, once on the legacy `Physics2D` and once on the new low-level `Unity.U2D.Physics` (PhysicsCore2D, based on Box2D v3), and measures both in the Editor with up to 5,000 units. It was made on Unity 6.5 and pairs well with V15.
 
 ## Project layout
 

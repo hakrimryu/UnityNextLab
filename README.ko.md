@@ -2,7 +2,7 @@
 
 # UnityNextLab
 
-**Unity 7(7000.0.0b2)이 Unity 6와 C# 9에서 무엇이 달라졌는지를, 직접 실행해 볼 수 있는 작은 게임으로 보여 줍니다.**
+**Unity 7(7000.0.0b2)이 Unity 6, C# 9와 무엇이 다른지 직접 실행해 볼 수 있는 작은 게임으로 보여 줍니다.**
 
 ![Unity 7000.0.0b2](https://img.shields.io/badge/Unity-7000.0.0b2-black?logo=unity) ![C# 14](https://img.shields.io/badge/C%23-14-239120) ![.NET 10 CoreCLR](https://img.shields.io/badge/.NET-10%20CoreCLR-512BD4) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -27,15 +27,15 @@
 
 ## 이 프로젝트를 만든 이유
 
-릴리스 노트는 변경점을 나열하지만 실제로 동작하는 모습은 거의 보여 주지 않습니다. 이 저장소는 Unity 6와 Unity 7 사이의 주요 변경점을 하나의 작은 플레이 가능한 프로젝트에 넣어서, 코드를 읽고, 동작을 보고, 예전 방식이 어땠는지 비교할 수 있게 합니다.
+릴리스 노트는 무엇이 바뀌었는지는 알려 주지만 실제로 도는 모습은 잘 보여 주지 않습니다. 이 저장소는 Unity 6와 7 사이의 주요 변경점을 작은 게임 하나에 모두 써서, 코드를 읽고 실행해 보고 예전 방식과 비교할 수 있게 했습니다.
 
-Unity 6와 C# 9를 이미 안다고 전제합니다. `MonoBehaviour`가 무엇인지는 설명하지 않고, 각 절은 *달라진 점*만 다룹니다.
+Unity 6와 C# 9는 이미 안다고 보고, 각 절은 *달라진 점*만 다룹니다.
 
-프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로를 따라 기지로 오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)로 이루어져 있습니다. 아래 기능은 따로 떼어 놓은 조각이 아니라 이 게임의 실제 부분입니다.
+프로젝트는 3D URP "그리드 디펜스" 미니 게임(적이 A* 경로를 따라 기지로 오고 포탑이 쏩니다)과 2D Renderer "보상" 씬 하나(코인과 보석)로 이루어져 있습니다. 아래 기능은 따로 만든 예제 조각이 아니라 게임 안에서 실제로 쓰입니다.
 
 ## Unity 7에서 달라지는 것
 
-Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내용은 바뀔 수 있습니다. 이 프로젝트가 다루는 변경점을 영역별로 묶었습니다.
+Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내용은 바뀔 수 있습니다. 이 프로젝트가 다루는 변경점을 영역별로 묶었습니다:
 
 | 영역 | 변경점 | 출처 |
 |---|---|---|
@@ -98,7 +98,7 @@ Unity 7은 베타(이 프로젝트는 **7000.0.0b2** 기준)이므로 세부 내
 
 ### 언어: C# 14 이후
 
-#### V2 — `field` 키워드
+#### V2: `field` 키워드
 
 https://github.com/user-attachments/assets/20ce1ac6-1298-44af-8a80-8a0ce38b5fbc
 
@@ -121,9 +121,9 @@ public int Hp
 public int Hp { get; set => field = Math.Clamp(value, MinHp, MaxHp); } = MaxHp;
 ```
 
-필드를 직접 선언하지 않고도 자동 속성의 접근자 하나에 로직을 넣을 수 있습니다.
+필드를 직접 선언하지 않아도 자동 속성의 접근자에 로직을 넣을 수 있습니다.
 
-#### V3 — 확장 속성
+#### V3: 확장 속성
 
 코드: [PlayerStateExtensions.cs#L7-L10](Assets/Scripts/Runtime/Core/PlayerStateExtensions.cs#L7-L10) · 문서: [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) · 미디어: V2와 같은 영상(HP 0에서 기지가 회색이 됩니다).
 
@@ -142,7 +142,7 @@ extension(PlayerState state)
 // 사용: state.IsKnockedOut
 ```
 
-#### V4 — null 조건부 대입
+#### V4: null 조건부 대입
 
 https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
@@ -160,7 +160,7 @@ if (slot != null) slot.SavedHp = hp;
 slot?.SavedHp = hp;
 ```
 
-#### V17 — Span, 확장 정적 멤버, 사용자 정의 복합 대입
+#### V17: Span, 확장 정적 멤버, 사용자 정의 복합 대입
 
 코드: [GridExtensions.cs#L9-L31](Assets/Scripts/Runtime/Core/GridExtensions.cs#L9-L31), [DamageTally.cs#L9](Assets/Scripts/Runtime/Core/DamageTally.cs#L9), [Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) · 문서: [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14)
 
@@ -195,7 +195,7 @@ public void operator +=(int amount) => Total += amount;
 
 `List<T>`와 배열은 `ReadOnlySpan<T>`로 암시적 변환되므로 `ReadOnlySpan<Vector2Int>`에 대한 확장이 둘 모두에 동작합니다([Enemy.cs#L28](Assets/Scripts/Runtime/Enemies/Enemy.cs#L28) 참고). C# 9에서는 `.AsSpan()`을 부르거나 직접 인덱싱해야 했습니다.
 
-#### V21 — C# 10~13
+#### V21: C# 10~13
 
 코드: [SaveData.cs#L8-L18](Assets/Scripts/Runtime/Save/SaveData.cs#L8-L18), [SaveService.cs#L13](Assets/Scripts/Runtime/Save/SaveService.cs#L13), [GridPathfinder.cs#L9](Assets/Scripts/Runtime/Pathfinding/GridPathfinder.cs#L9) · 문서: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12), [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11), [record](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [required](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required), [컬렉션 식](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 
@@ -241,7 +241,7 @@ private readonly List<SaveSlot> _slots = [];
 
 ### 런타임: .NET 10과 CoreCLR
 
-#### V6 — A* 탐색의 `PriorityQueue`
+#### V6: A* 탐색의 `PriorityQueue`
 
 https://github.com/user-attachments/assets/fa4ca5ea-70d3-48fc-936a-9470b87bdc9f
 
@@ -264,7 +264,7 @@ _open.Enqueue(startIdx, Heuristic(start, goal));
 var current = _open.Dequeue();
 ```
 
-#### V7 — Mono에서 CoreCLR로
+#### V7: Mono에서 CoreCLR로
 
 https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
@@ -272,9 +272,9 @@ https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 코드: [BenchPanel.cs#L50-L51](Assets/Scripts/Runtime/Benchmark/BenchPanel.cs#L50-L51) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview)
 
-에디터와 데스크톱 플레이어는 Mono 대신 .NET 10 기본 클래스 라이브러리를 쓰는 CoreCLR에서 실행됩니다. 패널은 A* 1,000회 전후로 `GC.CollectionCount(0)`과 `GC.GetAllocatedBytesForCurrentThread()`를 읽습니다. 작성자의 PC 에디터에서는 1,000회에 약 7.5~8.8 ms, gen0 수집 0회, 할당 0바이트로 나왔습니다(탐색이 버퍼를 재사용합니다). 한 대의 PC에서 나온 수치이며 Mono와 CoreCLR의 비교는 아닙니다. 이 프로젝트에서는 Unity 6를 실행하지 않았습니다.
+에디터와 데스크톱 플레이어는 Mono 대신 .NET 10 기본 클래스 라이브러리를 쓰는 CoreCLR에서 실행됩니다. 패널은 A* 1,000회 전후로 `GC.CollectionCount(0)`과 `GC.GetAllocatedBytesForCurrentThread()`를 읽습니다. 작성자의 PC 에디터에서는 1,000회에 약 7.5~8.8 ms, gen0 수집 0회, 할당 0바이트로 나왔습니다(탐색이 버퍼를 재사용합니다). PC 한 대에서 나온 수치일 뿐 Mono와 CoreCLR의 비교가 아닙니다. 이 프로젝트에서 Unity 6는 실행하지 않았습니다.
 
-#### V8 — 코드 리로드와 `[AutoStaticsCleanup]`
+#### V8: 코드 리로드와 `[AutoStaticsCleanup]`
 
 코드: [SpawnStats.cs#L11](Assets/Scripts/Runtime/Core/SpawnStats.cs#L11) · 미디어: [Save 영상](docs/media/v18_save.mp4)의 "Plain static / AutoStaticsCleanup" 줄 · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
@@ -291,7 +291,7 @@ public static class Stats { public static int Spawned; [RuntimeInitializeOnLoadM
 public static partial class CleanStats { public static int Spawned; public static int PlayCount; }
 ```
 
-#### V18 — `System.Text.Json` 세이브와 무작위 문자열 해시
+#### V18: `System.Text.Json` 세이브와 무작위 문자열 해시
 
 https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
@@ -301,7 +301,7 @@ https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 ### GameObject 위의 ECS 데이터
 
-#### V9와 V10 — 데이터 컴포넌트와 `GetComponentData` / `SetComponentData`
+#### V9와 V10: 데이터 컴포넌트와 `GetComponentData` / `SetComponentData`
 
 코드: [HealthData.cs#L6](Assets/Scripts/Runtime/Core/HealthData.cs#L6), [EnemyHealth.cs#L31-L44](Assets/Scripts/Runtime/Enemies/EnemyHealth.cs#L31-L44), [Turret.cs#L50](Assets/Scripts/Runtime/Turrets/Turret.cs#L50) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) · 미디어: 적의 색이 HP를 따라 변하는 모습은 [HP 영상](docs/media/v02_field_clamp.mp4)
 
@@ -320,9 +320,9 @@ data.Current -= amount;
 gameObject.SetComponentData(data);
 ```
 
-포탑은 다른 오브젝트에서 같은 컴포넌트를 읽으므로(`e.gameObject.GetComponentData<HealthData>()`) 게임 코드와 ECS 쿼리가 같은 데이터를 공유합니다.
+포탑은 다른 오브젝트에서 같은 컴포넌트를 읽으므로(`e.gameObject.GetComponentData<HealthData>()`) 게임 코드와 ECS 쿼리가 같은 데이터를 읽습니다.
 
-#### V11 — ECS + Burst 스웜
+#### V11: ECS + Burst 스웜
 
 https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
@@ -330,11 +330,11 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 코드: [SwarmController.cs](Assets/Scripts/Runtime/Swarm/SwarmController.cs#L174) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-세 모드는 비교가 공정하도록 한 번에 한 가지만 다릅니다. GameObjects(에이전트마다 렌더러 하나), Instanced(일반 배열, 메인 스레드 루프, GPU 인스턴싱), ECS(컴포넌트 데이터와 Burst로 컴파일한 병렬 `IJobChunk`, 같은 인스턴싱)입니다. 수치는 [벤치마크](#벤치마크)에 있습니다.
+공정한 비교를 위해 세 모드는 한 번에 한 가지씩만 다르게 했습니다. GameObjects(에이전트마다 렌더러 하나), Instanced(일반 배열, 메인 스레드 루프, GPU 인스턴싱), ECS(컴포넌트 데이터와 Burst로 컴파일한 병렬 `IJobChunk`, 같은 인스턴싱)입니다. 수치는 [벤치마크](#벤치마크)에 있습니다.
 
 ### 2D
 
-#### V12 — `RenderSpriteInstanced`
+#### V12: `RenderSpriteInstanced`
 
 https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
@@ -354,7 +354,7 @@ var coin = new GameObject("Coin").AddComponent<SpriteRenderer>(); coin.sprite = 
 Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 ```
 
-#### V15 — 2D 물리 바운스
+#### V15: 2D 물리 바운스
 
 https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
@@ -362,9 +362,9 @@ https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 코드: [GemDrop.cs#L92](Assets/Scripts/Runtime/Reward/GemDrop.cs#L92) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2), [7000.0.0a7](https://unity.com/releases/editor/alpha/7000.0.0a7)
 
-릴리스 노트에 따르면 매 스텝 나머지 접촉 계산이 끝난 뒤에 바운스를 처리하도록 바뀌어 바운스 정확도가 좋아졌습니다. 노트가 설명하는 것은 저수준 `PhysicsWorld` API입니다. 이 데모는 일반 `Rigidbody2D`와 `PhysicsMaterial2D`를 쓰며, 같은 변경이 거기에도 적용되는지는 노트만으로 확인하지 못했습니다. 데모가 보여 주는 것은 측정값입니다. 반발 높이를 이상값 `e² × 낙하 높이`로 나눈 값이 작성자 PC에서 약 0.04 / 0.50 / 2.07 / 4.71(이상값 0 / 0.52 / 2.07 / 4.66)이었습니다. 저수준 API는 [관련 실험](#관련-실험)을 참고하세요.
+릴리스 노트에 따르면 매 스텝 나머지 접촉 계산이 끝난 뒤에 바운스를 처리하도록 바뀌어 바운스 정확도가 좋아졌습니다. 노트가 설명하는 것은 저수준 `PhysicsWorld` API입니다. 이 데모는 일반 `Rigidbody2D`와 `PhysicsMaterial2D`를 쓰며, 같은 변경이 거기에도 적용되는지는 노트만으로 확인하지 못했습니다. 대신 데모는 측정값을 보여 줍니다. 반발 높이를 이상값 `e² × 낙하 높이`로 나눈 값이 작성자 PC에서 약 0.04 / 0.50 / 2.07 / 4.71(이상값 0 / 0.52 / 2.07 / 4.66)이었습니다. 저수준 API는 [관련 실험](#관련-실험)을 참고하세요.
 
-#### V16 — Device Simulator CPU/GPU 사용률과 Adaptive Performance
+#### V16: Device Simulator CPU/GPU 사용률과 Adaptive Performance
 
 https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
@@ -376,7 +376,7 @@ https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
 ### 렌더링과 UI
 
-#### V19 — UI Toolkit `box-shadow`
+#### V19: UI Toolkit `box-shadow`
 
 코드: [Hud.uss#L31](Assets/UI/Hud/Hud.uss#L31) · 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2) · 미디어: [HUD 이미지](docs/media/hud_overview.png)
 
@@ -389,7 +389,7 @@ https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 .card { box-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.55); }
 ```
 
-#### V20 — 물리 광원 단위와 캐스케이드 블렌드
+#### V20: 물리 광원 단위와 캐스케이드 블렌드
 
 https://github.com/user-attachments/assets/638e5171-2ddb-43d6-8e08-63681e541a62
 
@@ -410,25 +410,25 @@ lamp.intensity = 3000f;
 
 Lit 셰이더가 Lambertian 1/PI 정규화를 적용해, 점 광원이 더 이상 PI배 밝게 그려지지 않습니다. 기존 콘텐츠를 위해 Render Pipeline Converters에 "Off-by-Pi" 도구가 있습니다. URP 에셋에는 캐스케이드 블렌드 경계도 추가됩니다. 블렌드 켬과 끔의 차이는 미묘합니다. [비교 이미지](docs/media/cascade_blend_diff.png)를 보세요.
 
-#### V1 — URP만 사용
+#### V1: URP만 사용
 
 Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 따르면 검은 화면), 프로젝트가 아직 사용하고 있으면 배너가 나타납니다. Unity의 전략 문서는 Built-in이 deprecated이며 제거 버전은 정해지지 않았다고 합니다. HDRP는 제거를 알리는 공식 발표를 찾지 못했습니다. 이 프로젝트는 하나의 URP 에셋에 Universal과 2D Renderer를 모두 등록해 URP를 씁니다. 문서: [렌더 파이프라인 전략](https://unity.com/topics/render-pipelines-strategy-for-2026), [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2).
 
 ### 에디터
 
-#### V13 — Transform 월드 / 로컬 전환
+#### V13: Transform 월드 / 로컬 전환
 
 ![로컬](docs/media/transform_local.png) ![월드](docs/media/transform_world.png)
 
 *-45도 회전한 포탑을 Inspector에서 로컬 값과 월드 값으로 본 모습(Step 14를 만들 때 찍은 것이라 Turret 컴포넌트는 그 뒤로 바뀌었습니다). 2026-12-19 촬영.* 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-#### V14 — Build Analysis "Referenced By"
+#### V14: Build Analysis "Referenced By"
 
 ![Referenced By](docs/media/build_analysis_referenced_by.png)
 
 *코인 텍스처가 빌드에 들어간 이유: 트리가 그것을 참조하는 Material을 보여 줍니다. 2026-12-19 촬영.* 문서: [7000.0.0b2 노트](https://unity.com/releases/editor/beta/7000.0.0b2)
 
-#### V5 — 기능이 아니라 팁
+#### V5: 기능이 아니라 팁
 
 AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14 사용이 가능하다고 적어 두세요. 그렇지 않으면 계속 C# 9로 코드를 씁니다.
 
@@ -443,9 +443,9 @@ AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14 사용이 가능하다�
 | 5,000 | 166–174 | 53–68 | 149–151 | 152–161 |
 | 20,000 | 135–171 | 30–32 | 113–117 | 약 149 |
 
-20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 이득의 대부분은 GPU 인스턴싱에서 옵니다. Burst와 잡은 20,000개에서 그 위에 약 1.3배를 더하고, 5,000개에서는 오차 범위 안입니다. "ECS가 몇 배 빠르다"는 말보다 작은 수치입니다. 이 데모의 이전 버전은 세 가지 차이를 한 숫자에 섞어 놓았습니다.
+20,000개에서 프레임 시간은 GameObjects 약 32 ms, Instanced 약 8.7 ms, ECS + Burst 약 6.7 ms이고, 빈 씬은 약 6.5 ms입니다. 이득의 대부분은 GPU 인스턴싱에서 옵니다. Burst와 잡은 20,000개에서 그 위에 약 1.3배를 더하고, 5,000개에서는 오차 범위 안입니다. 흔히 말하는 "ECS가 몇 배 빠르다"보다 훨씬 작은 값입니다. 이 데모의 이전 버전은 세 가지 차이를 한 숫자에 섞어 놓았습니다.
 
-**A\* ×1000** — 1,000회에 약 7.5~8.8 ms, gen0 GC 0회, 할당 0바이트.
+**A\* ×1000**: 1,000회에 약 7.5~8.8 ms, gen0 GC 0회, 할당 0바이트.
 
 ## 시작하기
 
@@ -468,7 +468,7 @@ AI 코딩 도우미를 쓴다면 규칙 파일에 C# 14 사용이 가능하다�
 
 ## 관련 실험
 
-[Unity-PhysicsCore2D-Comparison](https://github.com/hakrimryu/Unity-PhysicsCore2D-Comparison)은 같은 대규모 2D 전투를 기존 `Physics2D`와 새 저수준 `Unity.U2D.Physics`(PhysicsCore2D, Box2D v3 기반)로 두 번 만들고, 최대 5,000 유닛까지 에디터에서 둘 다 측정합니다. Unity 6.5에서 만들었으며 V15의 좋은 짝입니다.
+[Unity-PhysicsCore2D-Comparison](https://github.com/hakrimryu/Unity-PhysicsCore2D-Comparison)은 같은 대규모 2D 전투를 기존 `Physics2D`와 새 저수준 `Unity.U2D.Physics`(PhysicsCore2D, Box2D v3 기반)로 두 번 만들고, 최대 5,000 유닛까지 에디터에서 둘 다 측정합니다. Unity 6.5에서 만들었고 V15와 함께 보면 좋습니다.
 
 ## 프로젝트 구조
 
