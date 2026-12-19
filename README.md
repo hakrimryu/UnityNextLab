@@ -64,7 +64,7 @@ Each row maps one change to the place in the game where you can see it. "Compare
 
 ## Feature index
 
-Media links open the video; the still frame is a preview. Videos are screen captures at about 4.5 FPS, so the FPS shown inside them is not a benchmark (see [Benchmarks](#benchmarks)).
+Each demo video plays inline in its section; the Media column links to the file. Videos are screen captures at about 4.5 FPS, so the FPS shown inside them is not a benchmark (see [Benchmarks](#benchmarks)).
 
 | # | Feature | Code | Docs | Media |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ The "Before" snippets show how the same thing is written in Unity 6 with C# 9. T
 
 #### V2 — `field` keyword
 
-[![Base HP clamp](docs/media/v02_field_clamp_thumb.jpg)](docs/media/v02_field_clamp.mp4)
+https://github.com/user-attachments/assets/20ce1ac6-1298-44af-8a80-8a0ce38b5fbc
 
 *Damage ×4 empties the bar and the base turns gray. Heal +120 stops at 100. Captured 2026-12-19.*
 
@@ -142,7 +142,7 @@ extension(PlayerState state)
 
 #### V4 — Null-conditional assignment
 
-[![Quick save](docs/media/v18_save_thumb.jpg)](docs/media/v18_save.mp4)
+https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 *New slot, Quick save, Load. Captured 2026-12-19.*
 
@@ -241,7 +241,7 @@ private readonly List<SaveSlot> _slots = [];
 
 #### V6 — `PriorityQueue` in the A* search
 
-[![A* repath](docs/media/v06_astar_repath_thumb.jpg)](docs/media/v06_astar_repath.mp4)
+https://github.com/user-attachments/assets/fa4ca5ea-70d3-48fc-936a-9470b87bdc9f
 
 *Clicking board tiles places walls; the path (brick tiles) is recomputed and the step count in the top chip changes. Captured 2026-12-19.*
 
@@ -264,7 +264,7 @@ var current = _open.Dequeue();
 
 #### V7 — Mono to CoreCLR
 
-[![A* benchmark](docs/media/v07_bench_thumb.jpg)](docs/media/v07_bench.mp4)
+https://github.com/user-attachments/assets/e9108ced-a0fa-41e9-bb58-1e4a326b229f
 
 *"Run A\* x1000" shows the runtime version, time per run, and GC counters. Captured 2026-12-19.*
 
@@ -291,7 +291,7 @@ public static partial class CleanStats { public static int Spawned; public stati
 
 #### V18 — `System.Text.Json` saves and randomized string hashes
 
-[![Save slots](docs/media/v18_save_thumb.jpg)](docs/media/v18_save.mp4)
+https://github.com/user-attachments/assets/6868a63c-756a-4531-b6ea-6dd010889f5d
 
 Code: [SaveService.cs#L18](Assets/Scripts/Runtime/Save/SaveService.cs#L18), [SaveData.cs](Assets/Scripts/Runtime/Save/SaveData.cs) · Docs: [System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview), [BinaryFormatter is obsolete](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide)
 
@@ -322,7 +322,7 @@ The turret reads the same component from another object (`e.gameObject.GetCompon
 
 #### V11 — ECS + Burst swarm
 
-[![Swarm modes](docs/media/v11_swarm_thumb.jpg)](docs/media/v11_swarm.mp4)
+https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 *Off, GameObjects, Instanced, ECS + Burst at 20,000 agents. FPS inside the video includes capture overhead. Captured 2026-12-19.*
 
@@ -334,7 +334,7 @@ The three modes change one thing at a time so the comparison is fair: GameObject
 
 #### V12 — `RenderSpriteInstanced`
 
-[![Coin rain](docs/media/v12_coin_rain_thumb.jpg)](docs/media/v12_coin_rain.mp4)
+https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
 *240 coins are drawn, and the Hierarchy holds 0 coin objects. Captured 2026-12-19.*
 
@@ -354,7 +354,7 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 
 #### V15 — 2D physics bounce
 
-[![Gem bounce](docs/media/v15_gem_bounce_thumb.jpg)](docs/media/v15_gem_bounce.mp4)
+https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
 *Gems with bounciness 0 / 0.3 / 0.6 / 0.9 are dropped; the panel compares rebound height to the ideal. Captured 2026-12-19.*
 
@@ -364,7 +364,7 @@ The release notes say bouncing accuracy improved because bounce is now resolved 
 
 #### V16 — Device Simulator CPU/GPU utilization and Adaptive Performance
 
-[![Adaptive quality](docs/media/v16_adaptive_thumb.jpg)](docs/media/v16_adaptive.mp4)
+https://github.com/user-attachments/assets/31f3157b-ad93-46fa-9f09-b373256c144c
 
 *The "Simulate thermal warning" button (Editor only) steps the simulated device; the quality chip drops to Medium. Captured 2026-12-19.*
 
@@ -389,7 +389,7 @@ Code: [Hud.uss#L31](Assets/UI/Hud/Hud.uss#L31) · Docs: [7000.0.0b2 notes](https
 
 #### V20 — Physical light units and cascade blend
 
-[![Day, dusk, night](docs/media/v20_lighting_thumb.jpg)](docs/media/v20_lighting.mp4)
+https://github.com/user-attachments/assets/638e5171-2ddb-43d6-8e08-63681e541a62
 
 *Day (100,000 lux, EV 15), Dusk (12,500 lux, EV 12), Night (195 lux, EV 6), then the cascade blend toggle. Captured 2026-12-19.*
 
