@@ -70,7 +70,7 @@ namespace UnityNextLab.Reward
             _label.text =
                 $"Sprites drawn: {_count} via RenderSpriteInstanced\n" +
                 $"SpriteRenderer objects in scene: {FindObjectsByType<SpriteRenderer>().Length}\n" +
-                "B: back to GridDefense";
+                "B: back to GridDefense   G: gem physics";
         }
     }
 }
