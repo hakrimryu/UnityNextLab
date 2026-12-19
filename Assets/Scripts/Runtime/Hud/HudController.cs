@@ -41,7 +41,10 @@ public class HudController : MonoBehaviour
 
     private readonly Dictionary<string, VisualElement> _pages = new();
     private readonly Dictionary<string, Button> _navButtons = new();
-    private readonly Button[] _swarmButtons = new Button[3];
+    private readonly Button[] _swarmButtons = new Button[4];
+    private readonly Button[] _countButtons = new Button[2];
+    private static readonly int[] SwarmCounts = [5000, 20000];
+    private Button _capButton;
     private readonly Button[] _lightButtons = new Button[3];
     private string _openPage;
     private float _pageTimer;
@@ -93,13 +96,27 @@ public class HudController : MonoBehaviour
 
         // Performance.
         root.Require<Button>("btn-bench").clicked += RunBench;
-        string[] swarmNames = { "off", "go", "ecs" };
+        string[] swarmNames = { "off", "go", "instanced", "ecs" };
         for (int i = 0; i < swarmNames.Length; i++)
         {
             var mode = (SwarmMode)i;
             _swarmButtons[i] = root.Require<Button>($"btn-swarm-{swarmNames[i]}");
             _swarmButtons[i].clicked += () => { _swarm.SetMode(mode); RefreshPage(); };
         }
+
+        for (int i = 0; i < _countButtons.Length; i++)
+        {
+            int count = SwarmCounts[i];
+            _countButtons[i] = root.Require<Button>($"btn-count-{i}");
+            _countButtons[i].clicked += () => { _swarm.SetCount(count); RefreshPage(); };
+        }
+        _capButton = root.Require<Button>("btn-cap");
+        _capButton.clicked += () =>
+        {
+            // The project runs with a 60 FPS cap by default; measuring needs the cap and every VSync off.
+            HudUtil.SetUncapped(!HudUtil.IsUncapped);
+            RefreshPage();
+        };
 
         // Rendering.
         for (int i = 0; i < _lightButtons.Length; i++)
@@ -222,9 +239,14 @@ public class HudController : MonoBehaviour
             case "perf":
                 for (int i = 0; i < _swarmButtons.Length; i++)
                     _swarmButtons[i].EnableInClassList("seg--on", (int)_swarm.Mode == i);
+                for (int i = 0; i < _countButtons.Length; i++)
+                    _countButtons[i].EnableInClassList("seg--on", _swarm.Count == SwarmCounts[i]);
+                bool uncapped = HudUtil.IsUncapped;
+                _capButton.text = uncapped ? "Uncapped" : "Frame cap: 60";
+                _capButton.EnableInClassList("seg--on", uncapped);
                 _swarmInfo.SetText(_swarm.Mode == SwarmMode.Off
                     ? "Swarm is off."
-                    : $"{_swarm.Count:N0} agents, {(_swarm.Mode == SwarmMode.Ecs ? "ECS" : "GameObjects")} mode: {_swarm.Fps:F0} FPS ({(_swarm.Fps > 0f ? 1000f / _swarm.Fps : 0f):F1} ms)");
+                    : $"{_swarm.Count:N0} agents, {_swarm.Mode}: {_swarm.Fps:F0} FPS ({(_swarm.Fps > 0f ? 1000f / _swarm.Fps : 0f):F1} ms)");
                 break;
 
             case "render":

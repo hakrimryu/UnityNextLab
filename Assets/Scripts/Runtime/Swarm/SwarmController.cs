@@ -1,4 +1,5 @@
 using Unity.Burst;
+using Unity.Burst.Intrinsics;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
@@ -7,7 +8,12 @@ using UnityEngine.Rendering;
 
 namespace UnityNextLab.Swarm;
 
-public enum SwarmMode { Off, GameObjects, Ecs }
+// Each mode changes ONE thing so the FPS numbers can be compared fairly:
+//   GameObjects: one MeshRenderer + one Update() per agent, drawn one by one.
+//   Instanced:   plain managed array, one main-thread loop, drawn with GPU instancing.
+//   Ecs:         ECS component data, Burst-compiled parallel IJobChunk, drawn with the same instancing.
+// Instanced vs GameObjects isolates instancing; Ecs vs Instanced isolates Burst + parallel jobs + data layout.
+public enum SwarmMode { Off, GameObjects, Instanced, Ecs }
 
 public class SwarmController : MonoBehaviour
 {
@@ -15,18 +21,20 @@ public class SwarmController : MonoBehaviour
     [SerializeField] private Mesh _mesh;
     [SerializeField] private Material _material;
 
+    private const int InstanceBatch = 1023; // RenderMeshInstanced limit per call
+
     public SwarmMode Mode { get; private set; }
     public float Fps { get; private set; }
+    public int Count => _count;
 
     private GameObject _root;
+    private SwarmAgent[] _agents;
     private EntityManager _em;
     private EntityQuery _query;
     private bool _hasQuery;
     private NativeArray<Matrix4x4> _matrices;
     private float _accum;
     private int _frames;
-
-    public int Count => _count;
 
     private void Update()
     {
@@ -39,8 +47,15 @@ public class SwarmController : MonoBehaviour
             _frames = 0;
         }
 
-        if (Mode == SwarmMode.Ecs)
-            StepEcs(Time.deltaTime);
+        switch (Mode)
+        {
+            case SwarmMode.Instanced:
+                StepInstanced(Time.deltaTime);
+                break;
+            case SwarmMode.Ecs:
+                StepEcs(Time.deltaTime);
+                break;
+        }
     }
 
     public void SetMode(SwarmMode mode)
@@ -50,25 +65,35 @@ public class SwarmController : MonoBehaviour
         Teardown();
         Mode = mode;
 
-        if (Mode == SwarmMode.GameObjects)
-            BuildGameObjects();
-        else if (Mode == SwarmMode.Ecs)
-            BuildEcs();
+        switch (Mode)
+        {
+            case SwarmMode.GameObjects: BuildGameObjects(); break;
+            case SwarmMode.Instanced: BuildInstanced(); break;
+            case SwarmMode.Ecs: BuildEcs(); break;
+        }
 
         _accum = 0f;
         _frames = 0;
     }
 
-    private static SwarmAgent MakeAgent(int i)
+    // Rebuilds the running mode with a different agent count.
+    public void SetCount(int count)
     {
-        return new SwarmAgent
-        {
-            BaseX = (i % 100) * 0.09f + 0.3f,
-            BaseZ = (i / 100) * 0.17f + 0.3f,
-            Speed = 0.6f + (i % 7) * 0.15f,
-            Phase = i * 0.37f
-        };
+        if (count == _count) return;
+
+        var mode = Mode;
+        SetMode(SwarmMode.Off);
+        _count = count;
+        SetMode(mode);
     }
+
+    private static SwarmAgent MakeAgent(int i) => new()
+    {
+        BaseX = (i % 100) * 0.09f + 0.3f,
+        BaseZ = (i / 100) * 0.17f + 0.3f,
+        Speed = 0.6f + (i % 7) * 0.15f,
+        Phase = i * 0.37f
+    };
 
     private void BuildGameObjects()
     {
@@ -84,19 +109,38 @@ public class SwarmController : MonoBehaviour
         }
     }
 
+    private void BuildInstanced()
+    {
+        _agents = new SwarmAgent[_count];
+        for (int i = 0; i < _count; i++)
+            _agents[i] = MakeAgent(i);
+
+        _matrices = new NativeArray<Matrix4x4>(_count, Allocator.Persistent);
+    }
+
+    private void StepInstanced(float dt)
+    {
+        for (int i = 0; i < _count; i++)
+        {
+            ref var a = ref _agents[i];
+            a.Phase += a.Speed * dt;
+            _matrices[i] = SwarmMath.Matrix(a);
+        }
+
+        DrawInstanced();
+    }
+
     private void BuildEcs()
     {
         _em = World.DefaultGameObjectInjectionWorld.EntityManager;
         var arch = _em.CreateArchetype(typeof(SwarmAgent));
-        var entities = new NativeArray<Entity>(_count, Allocator.Temp);
-        _em.CreateEntity(arch, entities);
-
-        for (int i = 0; i < _count; i++)
+        using (var entities = new NativeArray<Entity>(_count, Allocator.Temp))
         {
-            _em.SetComponentData(entities[i], MakeAgent(i));
+            _em.CreateEntity(arch, entities);
+            for (int i = 0; i < _count; i++)
+                _em.SetComponentData(entities[i], MakeAgent(i));
         }
 
-        entities.Dispose();
         _query = _em.CreateEntityQuery(typeof(SwarmAgent));
         _hasQuery = true;
         _matrices = new NativeArray<Matrix4x4>(_count, Allocator.Persistent);
@@ -104,37 +148,48 @@ public class SwarmController : MonoBehaviour
 
     private void StepEcs(float dt)
     {
-        var agents = _query.ToComponentDataArray<SwarmAgent>(Allocator.TempJob);
-        new MoveJob { Agents = agents, Matrices = _matrices, Dt = dt }
-            .Schedule(_count, 256).Complete();
-        _query.CopyFromComponentDataArray(agents);
-        agents.Dispose();
-
-        var rp = new RenderParams(_material);
-        for (int start = 0; start < _count; start += 1023)
+        // The job works on the chunk memory in place: no copy of the agent data in or out.
+        var baseIndices = _query.CalculateBaseEntityIndexArray(Allocator.TempJob);
+        var job = new MoveChunkJob
         {
-            Graphics.RenderMeshInstanced(
-                rp, _mesh, 0, _matrices,
-                Mathf.Min(1023, _count - start), start);
-        }
+            AgentHandle = _em.GetComponentTypeHandle<SwarmAgent>(false),
+            BaseIndices = baseIndices,
+            Matrices = _matrices,
+            Dt = dt
+        };
+        job.ScheduleParallel(_query, default).Complete();
+        baseIndices.Dispose();
+
+        DrawInstanced();
     }
 
-    // Burst-compiled parallel job that advances phase and writes TRS matrices.
-    public struct MoveJob : IJobParallelFor
+    private void DrawInstanced()
     {
-        public NativeArray<SwarmAgent> Agents;
-        public NativeArray<Matrix4x4> Matrices;
+        var rp = new RenderParams(_material);
+        for (int start = 0; start < _count; start += InstanceBatch)
+            Graphics.RenderMeshInstanced(rp, _mesh, 0, _matrices, Mathf.Min(InstanceBatch, _count - start), start);
+    }
+
+    // Burst-compiled parallel job: advances the phase and writes the TRS matrix of every agent in a chunk.
+    [BurstCompile]
+    public struct MoveChunkJob : IJobChunk
+    {
+        public ComponentTypeHandle<SwarmAgent> AgentHandle;
+        [ReadOnly] public NativeArray<int> BaseIndices;
+        [NativeDisableParallelForRestriction] public NativeArray<Matrix4x4> Matrices;
         public float Dt;
 
-        public void Execute(int i)
+        public void Execute(in ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, in v128 chunkEnabledMask)
         {
-            var a = Agents[i];
-            a.Phase += a.Speed * Dt;
-            Agents[i] = a;
-            Matrices[i] = Matrix4x4.TRS(
-                SwarmMath.Position(a),
-                Quaternion.identity,
-                Vector3.one * SwarmMath.Scale);
+            var agents = chunk.GetNativeArray(ref AgentHandle);
+            int first = BaseIndices[unfilteredChunkIndex];
+            for (int i = 0; i < chunk.Count; i++)
+            {
+                var a = agents[i];
+                a.Phase += a.Speed * Dt;
+                agents[i] = a;
+                Matrices[first + i] = SwarmMath.Matrix(a);
+            }
         }
     }
 
@@ -151,6 +206,8 @@ public class SwarmController : MonoBehaviour
             _em.DestroyEntity(_query);
             _hasQuery = false;
         }
+
+        _agents = null;
 
         if (_matrices.IsCreated)
             _matrices.Dispose();

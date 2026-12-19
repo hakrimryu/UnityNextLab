@@ -21,6 +21,8 @@ public static class SwarmMath
     public const float Height = 1.6f;
     public const float Scale = 0.14f;
 
+    public static Matrix4x4 Matrix(in SwarmAgent a) => Matrix4x4.TRS(Position(a), Quaternion.identity, Vector3.one * Scale);
+
     public static Vector3 Position(in SwarmAgent a) => new Vector3(
         a.BaseX + Mathf.Sin(a.Phase) * Amplitude,
         Height,

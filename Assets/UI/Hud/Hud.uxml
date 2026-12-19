@@ -69,9 +69,17 @@
                     <ui:Label class="row-label" text="Swarm" />
                     <ui:Button name="btn-swarm-off" class="btn seg" text="Off" />
                     <ui:Button name="btn-swarm-go" class="btn seg" text="GameObjects" />
-                    <ui:Button name="btn-swarm-ecs" class="btn seg" text="ECS" />
+                    <ui:Button name="btn-swarm-instanced" class="btn seg" text="Instanced" />
+                    <ui:Button name="btn-swarm-ecs" class="btn seg" text="ECS + Burst" />
+                </ui:VisualElement>
+                <ui:VisualElement class="row">
+                    <ui:Label class="row-label" text="Agents" />
+                    <ui:Button name="btn-count-0" class="btn seg" text="5,000" />
+                    <ui:Button name="btn-count-1" class="btn seg" text="20,000" />
+                    <ui:Button name="btn-cap" class="btn" text="Frame cap: 60" />
                 </ui:VisualElement>
                 <ui:Label name="swarm-info" class="line" text="" />
+                <ui:Label class="hint" text="Instanced vs GameObjects: per-object rendering cost. ECS vs Instanced shows Burst and jobs." />
             </ui:VisualElement>
 
             <ui:VisualElement name="page-render" class="page">

@@ -26,4 +26,37 @@ public static class HudUtil
         var picked = panel.Pick(panelPosition);
         return picked != null && picked != root;
     }
+
+    // Frame cap control for benchmarking: the project default is a 60 FPS target.
+    // In the editor the Game view has its own VSync toggle that also pins the frame rate, so it is switched too.
+    public static bool IsUncapped => Application.targetFrameRate == -1 && QualitySettings.vSyncCount == 0 && !EditorGameViewVSync;
+
+    public static void SetUncapped(bool uncapped)
+    {
+        QualitySettings.vSyncCount = uncapped ? 0 : 1;
+        Application.targetFrameRate = uncapped ? -1 : 60;
+        EditorGameViewVSync = !uncapped;
+    }
+
+    private static bool EditorGameViewVSync
+    {
+#if UNITY_EDITOR
+        get => GameViewWindow() is { } w && GameViewProperty()?.GetValue(w) is true;
+        set { if (GameViewWindow() is { } w) GameViewProperty()?.SetValue(w, value); }
+#else
+        get => false;
+        set { }
+#endif
+    }
+
+#if UNITY_EDITOR
+    private static System.Type GameViewType => typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView");
+
+    private static System.Reflection.PropertyInfo GameViewProperty()
+        => GameViewType?.GetProperty("vSyncEnabled", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+
+    // Looks up an already open Game view; never opens a new window.
+    private static UnityEngine.Object GameViewWindow()
+        => GameViewType == null ? null : System.Array.Find(Resources.FindObjectsOfTypeAll(GameViewType), w => w != null);
+#endif
 }
