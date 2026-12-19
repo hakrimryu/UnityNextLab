@@ -66,7 +66,7 @@ Unity 7 はまだベータ版（このプロジェクトは **7000.0.0b2**）な
 
 ## 機能一覧
 
-各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画は約 4.5 FPS で画面を録ったものなので、中に映る FPS の数字はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。V5 は欠番です。
+各動画は該当セクションでそのまま再生され、メディア列はファイルへのリンクです。動画の多くは約 4.5 FPS で画面を録ったものなので（Reward 2D の 2 本はスローで撮影し、通常の速度に戻しています）、中に映る FPS の数字はベンチマークではありません（[ベンチマーク](#ベンチマーク)を参照）。V5 は欠番です。
 
 | # | 機能 | コード | ドキュメント | メディア |
 |---|---|---|---|---|
@@ -341,7 +341,7 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 ![Reward 2D シーンのコイン](docs/media/reward_coin_rain.png)
 
-https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
+https://github.com/user-attachments/assets/6ac68634-5491-4807-a7b4-270726ba7796
 
 *コイン 240 枚が描画され、Hierarchy のコインオブジェクトは 0 個です。2026-12-19 撮影。*
 
@@ -363,7 +363,7 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 
 ![Reward 2D シーンの宝石バウンステスト](docs/media/reward_gem_bounce.png)
 
-https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
+https://github.com/user-attachments/assets/c31d684e-dd5d-4343-ab0a-12db5ca10fba
 
 *反発係数 0 / 0.3 / 0.6 / 0.9 の宝石を落とし、パネルが跳ね返りの高さを理想値と比べます。2026-12-19 撮影。*
 
@@ -469,7 +469,7 @@ Built-in Render Pipeline のレンダリングパスは無効化され（b2 の�
 - V15: リリースノートは低レベルの 2D 物理 API を説明していますが、デモは通常のコンポーネントを使っています（V15 を参照）。
 - Adaptive Performance の熱状態ボタンはエディター専用です。実機で Device Simulator のパネルを見ることはできませんでした。
 - メッシュとテクスチャは、このリポジトリに含まれないエディタースクリプトで生成しています。
-- 動画はフレームレートの低い画面キャプチャです。
+- 動画の多くはフレームレートの低い画面キャプチャです。
 
 ## 関連する実験
 

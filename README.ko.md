@@ -66,7 +66,7 @@ Unity 7은 아직 베타라(이 프로젝트는 **7000.0.0b2** 기준) 세부 �
 
 ## 기능 목록
 
-영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 약 4.5 FPS로 화면을 캡처한 것이라 안에 보이는 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고). V5는 쓰지 않는 번호입니다.
+영상은 각 절에서 바로 재생되고, 미디어 열은 파일 링크입니다. 영상은 대부분 약 4.5 FPS로 화면을 캡처한 것이라(Reward 2D 영상 두 개는 느리게 돌려 찍은 뒤 원래 속도로 맞췄습니다) 안에 보이는 FPS 숫자는 벤치마크가 아닙니다([벤치마크](#벤치마크) 참고). V5는 쓰지 않는 번호입니다.
 
 | # | 기능 | 코드 | 문서 | 미디어 |
 |---|---|---|---|---|
@@ -341,7 +341,7 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 ![Reward 2D 씬의 코인](docs/media/reward_coin_rain.png)
 
-https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
+https://github.com/user-attachments/assets/6ac68634-5491-4807-a7b4-270726ba7796
 
 *코인 240개가 그려지고 Hierarchy의 코인 오브젝트는 0개입니다. 2026-12-19 촬영.*
 
@@ -363,7 +363,7 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 
 ![Reward 2D 씬의 보석 바운스 테스트](docs/media/reward_gem_bounce.png)
 
-https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
+https://github.com/user-attachments/assets/c31d684e-dd5d-4343-ab0a-12db5ca10fba
 
 *반발 계수 0 / 0.3 / 0.6 / 0.9의 보석을 떨어뜨리고, 패널이 반발 높이를 이상값과 비교합니다. 2026-12-19 촬영.*
 
@@ -469,7 +469,7 @@ Built-in Render Pipeline의 렌더링 경로는 비활성화되고(b2 노트에 
 - V15: 릴리스 노트는 저수준 2D 물리 API를 설명하지만 데모는 일반 컴포넌트를 씁니다(V15 참고).
 - Adaptive Performance 열 상태 버튼은 에디터 전용이며, 실제 기기에서 Device Simulator 패널을 확인하지는 못했습니다.
 - 메시와 텍스처는 이 저장소에 포함되지 않은 에디터 스크립트로 생성했습니다.
-- 영상은 프레임 레이트가 낮은 화면 캡처입니다.
+- 영상은 대부분 프레임 레이트가 낮은 화면 캡처입니다.
 
 ## 관련 실험
 
