@@ -24,7 +24,6 @@ public class RewardHudController : MonoBehaviour
         var root = _document.rootVisualElement;
         root.pickingMode = PickingMode.Ignore;
 
-        root.Require<Label>("stat-drawn-value").text = _coins.Count.ToString();
         _gemCard = root.Require<VisualElement>("gem-card");
         _modeButton = root.Require<Button>("nav-mode");
         _dropButton = root.Require<Button>("nav-drop");
@@ -45,6 +44,7 @@ public class RewardHudController : MonoBehaviour
             _gemCard.style.display = _shownGemMode ? DisplayStyle.Flex : DisplayStyle.None;
             _dropButton.style.display = _shownGemMode ? DisplayStyle.Flex : DisplayStyle.None;
             _modeButton.text = _shownGemMode ? "Coin Shower" : "Gem Test";
+            _document.rootVisualElement.Require<Label>("stat-drawn-value").text = (_shownGemMode ? 0 : _coins.Count).ToString();
             _document.rootVisualElement.Require<Label>("stat-renderers-value").text = _coins.SpriteRendererCount.ToString();
         }
 

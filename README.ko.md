@@ -339,6 +339,8 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 #### V12: `RenderSpriteInstanced`
 
+![Reward 2D 씬의 코인](docs/media/reward_coin_rain.png)
+
 https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
 *코인 240개가 그려지고 Hierarchy의 코인 오브젝트는 0개입니다. 2026-12-19 촬영.*
@@ -358,6 +360,8 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 ```
 
 #### V15: 2D 물리 바운스
+
+![Reward 2D 씬의 보석 바운스 테스트](docs/media/reward_gem_bounce.png)
 
 https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 

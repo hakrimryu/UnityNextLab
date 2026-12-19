@@ -339,6 +339,8 @@ The three modes move the same agents in different ways: GameObjects (one rendere
 
 #### V12: `RenderSpriteInstanced`
 
+![Reward 2D scene, coin rain](docs/media/reward_coin_rain.png)
+
 https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
 *240 coins are drawn, and the Hierarchy holds 0 coin objects. Captured 2026-12-19.*
@@ -358,6 +360,8 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 ```
 
 #### V15: 2D physics bounce
+
+![Reward 2D scene, gem bounce test](docs/media/reward_gem_bounce.png)
 
 https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 

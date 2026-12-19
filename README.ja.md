@@ -339,6 +339,8 @@ https://github.com/user-attachments/assets/54a2ab23-4380-44e8-bb7b-71849fd82d62
 
 #### V12: `RenderSpriteInstanced`
 
+![Reward 2D シーンのコイン](docs/media/reward_coin_rain.png)
+
 https://github.com/user-attachments/assets/4ae8b31a-f3a1-4470-9365-42669930eb0c
 
 *コイン 240 枚が描画され、Hierarchy のコインオブジェクトは 0 個です。2026-12-19 撮影。*
@@ -358,6 +360,8 @@ Graphics.RenderSpriteInstanced(ref rp, ref sp, 0, _instances);
 ```
 
 #### V15: 2D 物理のバウンス
+
+![Reward 2D シーンの宝石バウンステスト](docs/media/reward_gem_bounce.png)
 
 https://github.com/user-attachments/assets/e62edfc6-8e4a-4885-999b-f15ada6f0925
 
